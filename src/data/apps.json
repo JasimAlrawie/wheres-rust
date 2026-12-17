@@ -1,0 +1,104 @@
+[
+  {
+    "id": "concat",
+    "name": "Concat",
+    "repoUrl": "https://github.com/jub0t/Concat",
+    "homepageUrl": "https://concatapp.com",
+    "description": "Free, local-first open-source CapCut alternative with multi-track editing, keyframe animations, 4K export, offline AI tools, and a built-in MCP server (concat --mcp).",
+    "originalProgram": "CapCut",
+    "originalAliases": ["capcut", "clipchamp", "imovie", "video editor"],
+    "originalLanguage": "Proprietary (C++ / Cross-platform)",
+    "rustNote": "Local-first open-source CapCut alternative powered by a native Rust engine with offline AI and MCP integration.",
+    "category": "Video & Media",
+    "tags": ["video-editor", "mcp", "local-ai", "offline"],
+    "license": "AGPL-3.0",
+    "platforms": ["Linux", "macOS", "Windows", "Android"],
+    "icon": "movie",
+    "highlights": [
+      "100% local and private with no accounts, watermarks, or cloud uploads",
+      "Built-in MCP server (concat --mcp) and JSON-RPC API for AI-driven editing",
+      "Offline AI speech-to-text captions, voice isolation, chroma key, and 4K export"
+    ]
+  },
+  {
+    "id": "winrust",
+    "name": "WinRust",
+    "repoUrl": "https://github.com/Lemxy/WinRust",
+    "description": "Lightweight Windows shell replacement written in Rust: includes a customizable taskbar (topbar), tabbed file manager, instant NTFS MFT search, task manager, and disk cleaner in one installer exe.",
+    "originalProgram": "Windows Shell (explorer.exe)",
+    "originalAliases": ["windows shell", "explorer.exe", "windows explorer", "taskbar", "task manager", "windows search"],
+    "originalLanguage": "C / C++",
+    "rustNote": "Native Rust replacement for core Windows UI shell utilities (in active early development; creates a restore point on install).",
+    "category": "System & Desktop",
+    "tags": ["windows", "shell", "file-manager", "ntfs-search"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Windows"],
+    "icon": "desktop_windows",
+    "highlights": [
+      "Bundles topbar, rust-explorer, Alt+Space NTFS search, rtaskmgr-win32, and rs-du",
+      "Avoids heavy .NET or Electron runtimes for low RAM and CPU overhead",
+      "Single installer exe creates a system restore point with one-click revert"
+    ]
+  },
+  {
+    "id": "photocraft",
+    "name": "PhotoCraft",
+    "repoUrl": "https://github.com/storytold/photocraft",
+    "description": "Open-source native photo and image editor written from scratch in pure Rust with real layered .psd support and a unified command engine for GUI, CLI, JSON, and MCP control.",
+    "originalProgram": "Adobe Photoshop",
+    "originalAliases": ["photoshop", "adobe photoshop", "psd", "gimp", "affinity photo"],
+    "originalLanguage": "C++",
+    "rustNote": "Written from scratch in pure Rust with native desktop and WebAssembly builds.",
+    "category": "Photo & Design",
+    "tags": ["photo-editor", "psd", "pure-rust", "mcp", "wasm"],
+    "license": "Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo run --release -p photocraft",
+    "icon": "palette",
+    "highlights": [
+      "Opens, edits, and saves layered Photoshop (.psd) documents natively",
+      "Every edit action is command-driven—controllable via GUI, CLI, JSON, or MCP",
+      "Runs natively without Electron and compiles to WebAssembly for browsers"
+    ]
+  },
+  {
+    "id": "filmcraft",
+    "name": "FilmCraft",
+    "repoUrl": "https://github.com/storytold/filmcraft",
+    "description": "Open-source non-linear video editor written from scratch in pure Rust featuring multi-track timelines, source/program monitors, linear-light GPU compositing, and custom codecs.",
+    "originalProgram": "Adobe Premiere Pro",
+    "originalAliases": ["premiere", "premiere pro", "adobe premiere", "davinci resolve", "final cut pro", "nle"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust non-linear video editor with native desktop and WebAssembly targets.",
+    "category": "Video & Media",
+    "tags": ["video-editor", "nle", "gpu", "pure-rust", "wasm"],
+    "license": "Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "videocam",
+    "highlights": [
+      "Integer time math avoids frame drift alongside linear-light GPU compositing",
+      "Custom pure-Rust support for codecs and containers (H.264, HEVC, ProRes, MP4, MKV)",
+      "Command-driven engine with CLI/JSON automation and filmcraft-web WASM build"
+    ]
+  },
+  {
+    "id": "lightcraft",
+    "name": "LightCraft",
+    "repoUrl": "https://github.com/storytold/lightcraft",
+    "description": "Open-source non-destructive photo editor and RAW developer written from scratch in pure Rust with a 32-bit float pipeline, native RAW decoding, and GPU-accelerated adjustments.",
+    "originalProgram": "Adobe Lightroom",
+    "originalAliases": ["lightroom", "adobe lightroom", "darktable", "rawtherapee", "capture one", "raw"],
+    "originalLanguage": "C++ / Lua",
+    "rustNote": "Pure Rust non-destructive RAW photo developer running completely offline with desktop and WASM builds.",
+    "category": "Photo & Design",
+    "tags": ["raw-editor", "photography", "non-destructive", "pure-rust", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "tune",
+    "highlights": [
+      "Native Rust decoders for DNG, CR2, ARW, NEF, RAF (including X-Trans), and ORF",
+      "Scene-referred wide-gamut 32-bit float pipeline with 3-way color wheels and smart masks",
+      "100% offline with zero telemetry, accounts, or subscriptions"
+    ]
+  }
+]
