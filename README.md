@@ -1,47 +1,153 @@
-# Svelte + TS + Vite
+# Where's Rust?
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+A fast, client-side open-source app gallery for discovering Rust-built applications and finding Rust alternatives to classic software.
 
-## Recommended IDE Setup
+Powered by a single JSON dataset (`src/data/apps.json`), **Where's Rust?** lets you search by original program name, alias, app title, tag, or description, and inspect repository links, platforms, highlights, and build/run instructions across both smartphones and desktop screens.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## Features
 
-## Need an official Svelte framework?
+- **Original Program Lookup**: Search by the program you already use (e.g., `CapCut`, `Photoshop`, `Premiere Pro`, `Lightroom`, `explorer.exe`) to immediately surface its Rust alternative.
+- **JSON-Driven Gallery**: All app entries live in [`src/data/apps.json`](src/data/apps.json) with zero backend or database required.
+- **Responsive Mobile & Desktop UI**: Mobile-first card grid (`1` column on phones, `2` on tablets, `3` on wide desktop screens), touch-friendly controls, and a responsive bottom-sheet / modal detail view.
+- **Flexible Icons**: Accepts either an image URL (with automatic fallback if the image fails to load) or a Material Symbols Rounded icon name.
+- **Dark & Light Themes**: Persisted theme toggle respecting system preferences, plus `/` keyboard shortcut to focus search on desktop.
+- **Offline-Ready Icons**: Bundles `material-symbols` locally via Vite—no external icon CDN required.
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+## Tech Stack
 
-## Technical considerations
+- **[Svelte 5](https://svelte.dev/)** (runes + TypeScript)
+- **[Bun](https://bun.sh/)** (package manager & script runner)
+- **[Vite](https://vite.dev/)** (dev server & static client build)
+- **[Tailwind CSS v4](https://tailwindcss.com/)** (`@tailwindcss/vite`)
+- **[Material Symbols](https://fonts.google.com/icons)** (`material-symbols` rounded font)
 
-**Why use this over SvelteKit?**
+## Getting Started
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+### Prerequisites
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+- [Bun](https://bun.sh/) installed (`bun --version`)
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+### Installation & Development
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+```bash
+# Install dependencies
+bun install
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+# Start the development server
+bun run dev
 ```
+
+### Type Checking & Production Build
+
+```bash
+# Run Svelte and TypeScript checks
+bun run check
+
+# Build the static client-side bundle into dist/
+bun run build
+
+# Preview the production build locally
+bun run preview
+```
+
+## Project Structure
+
+```text
+.
+├── index.html
+├── package.json
+├── vite.config.ts
+└── src/
+    ├── App.svelte                       # Main search, filters, grid, and theme toggle
+    ├── app.css                          # Tailwind CSS v4 & Material Symbols setup
+    ├── main.ts                          # App entry point
+    ├── data/
+    │   └── apps.json                    # App catalog data source
+    └── lib/
+        ├── types.ts                     # TypeScript interfaces (AppEntry, SortMode, etc.)
+        ├── search.ts                    # Search, original-program matching, and sorting
+        └── components/
+            ├── AppCard.svelte           # Gallery card component
+            ├── AppDetailModal.svelte    # Responsive details sheet / modal
+            ├── AppIcon.svelte           # Image URL + Material Symbol fallback icon
+            └── Icon.svelte              # Material Symbols wrapper
+```
+
+## Contributing by Adding Apps (`src/data/apps.json`)
+
+Contributions are welcome! Adding a new open-source Rust app only requires editing [`src/data/apps.json`](src/data/apps.json) and opening a pull request.
+
+### 1. Entry Schema (`AppEntry`)
+
+Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/types.ts) interface:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | Yes | Unique lowercase slug (e.g., `"photocraft"`). |
+| `name` | `string` | Yes | Display name of the app. |
+| `repoUrl` | `string` | Yes | Direct URL to the open-source repository. |
+| `homepageUrl` | `string` | No | Optional project website or documentation URL. |
+| `description` | `string` | Yes | Clear, concise summary of what the app does. |
+| `originalProgram` | `string` | Yes | The classic/original program this app replaces or parallels (e.g., `"Adobe Photoshop"`). |
+| `originalAliases` | `string[]` | Yes | Lowercase search aliases and related tool names (e.g., `["photoshop", "psd", "gimp"]`). |
+| `originalLanguage` | `string` | Yes | Language/stack of the original program (e.g., `"C++"`). |
+| `rustNote` | `string` | Yes | Brief note explaining the Rust implementation or relationship to the original program. |
+| `category` | `string` | Yes | Category label (existing categories auto-populate the filter bar; e.g., `"Photo & Design"`, `"Video & Media"`, `"System & Desktop"`). |
+| `tags` | `string[]` | Yes | Short lowercase keywords for discovery and search (e.g., `["photo-editor", "pure-rust"]`). |
+| `license` | `string` | Yes | SPDX or short license identifier (e.g., `"Apache-2.0"`, `"MIT / Apache-2.0"`). |
+| `platforms` | `string[]` | Yes | Supported platforms (e.g., `["Linux", "macOS", "Windows", "Web"]`). |
+| `installCommand` | `string` | No | Optional copyable CLI install or build command shown in the Details modal. |
+| `icon` | `string` | No | Image URL (`https://...`, `/icons/...`) **or** a [Material Symbols](https://fonts.google.com/icons) icon name (e.g., `"palette"`). |
+| `fallbackIcon` | `string` | No | Material Symbol name used if `icon` is an image URL that fails to load (defaults to `"deployed_code"`). |
+| `highlights` | `string[]` | Yes | 2–4 concise bullet points highlighting key features shown in the Details modal. |
+
+### 2. Icon Behavior (`icon` & `fallbackIcon`)
+
+[`AppIcon.svelte`](src/lib/components/AppIcon.svelte) handles icons automatically:
+
+- **Image URL**: If `icon` starts with `http://`, `https://`, `data:image/`, `/`, or ends with an image extension (`.png`, `.jpg`, `.jpeg`, `.svg`, `.webp`, `.gif`, `.ico`), it renders an `<img>`. If that image fails to load, it gracefully falls back to `fallbackIcon` (or `"deployed_code"`).
+- **Material Symbol**: If `icon` is a Material Symbols ligature name (such as `"movie"`, `"palette"`, or `"tune"`), it renders the bundled vector symbol directly.
+
+### 3. Example Entry
+
+```json
+{
+  "id": "example-app",
+  "name": "ExampleApp",
+  "repoUrl": "https://github.com/org/example-app",
+  "homepageUrl": "https://example.org",
+  "description": "Concise description of the open-source Rust application.",
+  "originalProgram": "Original Tool",
+  "originalAliases": ["original tool", "alias-one", "alias-two"],
+  "originalLanguage": "C++",
+  "rustNote": "Written from scratch in Rust with native desktop support.",
+  "category": "Video & Media",
+  "tags": ["rust", "open-source", "cli"],
+  "license": "MIT / Apache-2.0",
+  "platforms": ["Linux", "macOS", "Windows"],
+  "installCommand": "cargo install example-app",
+  "icon": "https://example.org/logo.png",
+  "fallbackIcon": "deployed_code",
+  "highlights": [
+    "Key capability or performance advantage",
+    "Notable format, protocol, or workflow support",
+    "Cross-platform or offline-first benefit"
+  ]
+}
+```
+
+### 4. Contribution Checklist
+
+1. Fork the repository and create a new branch.
+2. Add your entry to [`src/data/apps.json`](src/data/apps.json) with valid JSON syntax and an accurate `repoUrl` and `license`.
+3. Optionally add a well-known alias to `QUICK_ORIGINAL_LOOKUPS` in [`src/lib/search.ts`](src/lib/search.ts) if appropriate.
+4. Run checks and build locally to ensure there are no schema or TypeScript errors:
+   ```bash
+   bun run check
+   bun run build
+   ```
+5. Open a pull request describing the app you added.
+
+## License
+
+Check individual application cards and repositories for each listed project's open-source license.
