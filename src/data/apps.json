@@ -100,5 +100,85 @@
       "Scene-referred wide-gamut 32-bit float pipeline with 3-way color wheels and smart masks",
       "100% offline with zero telemetry, accounts, or subscriptions"
     ]
+  },
+  {
+    "id": "argus",
+    "name": "Argus",
+    "repoUrl": "https://github.com/Ray-lea/Argus",
+    "description": "Modern Windows task manager and system monitor built with Rust and GPUI Kit, offering refresh-rate-smooth UI, hardware sensors, historical process timelines, port lookup, and MCP support.",
+    "originalProgram": "Windows Task Manager",
+    "originalAliases": ["task manager", "taskmgr", "process explorer", "resource monitor"],
+    "originalLanguage": "C++",
+    "rustNote": "Native Windows task manager written in Rust with GPUI Kit, direct Windows APIs, and read-only MCP access for local AI clients.",
+    "category": "System & Desktop",
+    "tags": ["windows", "task-manager", "gpui", "mcp"],
+    "license": "AGPL-3.0",
+    "platforms": ["Windows"],
+    "icon": "monitoring",
+    "highlights": [
+      "Displays CPU temperatures, per-core clocks, GPU/network stats, and disk SMART health",
+      "Keeps resource history timelines so you can inspect the busiest processes at any past moment",
+      "Includes file-lock lookup, port/connection inspection, startup/service control, and MCP access"
+    ]
+  },
+  {
+    "id": "rustyfiles",
+    "name": "RustyFiles",
+    "repoUrl": "https://github.com/gelenmedya/rustyfiles",
+    "description": "Fast, non-freezing file manager for Windows and macOS written in Rust featuring tabs, dual-pane layouts, archive browsing as folders, and Quick Look-style previews.",
+    "originalProgram": "File Explorer / Finder",
+    "originalAliases": ["file explorer", "windows explorer", "finder", "macos finder", "explorer.exe"],
+    "originalLanguage": "C++ / Objective-C++",
+    "rustNote": "Cross-platform Rust alternative to Windows File Explorer and macOS Finder that keeps heavy I/O off the UI thread.",
+    "category": "System & Desktop",
+    "tags": ["file-manager", "dual-pane", "archives", "preview"],
+    "license": "MIT",
+    "platforms": ["Windows", "macOS"],
+    "icon": "folder_open",
+    "highlights": [
+      "Runs directory listing, thumbnails, icons, and file copies off the main UI thread",
+      "Supports tabs, dual-pane views, and Quick Look-style file previews",
+      "Opens archives (.zip, .gz, .bz2, .xz, .zst) natively as browsable folders"
+    ]
+  },
+  {
+    "id": "rscode",
+    "name": "RSCode",
+    "repoUrl": "https://github.com/rokartur/rscode",
+    "description": "Visual Studio Code rebuilt as a native Rust application using GPUI, eliminating Electron overhead and telemetry while keeping extension compatibility via Open VSX.",
+    "originalProgram": "Visual Studio Code",
+    "originalAliases": ["vscode", "vs code", "visual studio code", "code"],
+    "originalLanguage": "TypeScript / Electron",
+    "rustNote": "Native Rust + GPUI rebuild of Visual Studio Code without Electron or Microsoft telemetry.",
+    "category": "Editors & IDEs",
+    "tags": ["editor", "ide", "gpui", "vscode", "no-telemetry"],
+    "license": "Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "icon": "code",
+    "highlights": [
+      "Rebuilds the workbench and core editor natively in Rust using GPUI",
+      "Runs existing VS Code extensions from Open VSX inside the extension host",
+      "Strips out Microsoft telemetry for lower memory usage and faster startup"
+    ]
+  },
+  {
+    "id": "arke",
+    "name": "Arke",
+    "repoUrl": "https://github.com/Koimsurai/Arke",
+    "description": "Fast, customizable file explorer for Windows built with Rust and GPUI featuring off-thread I/O, instant local drive indexing, dual-pane sync views, and an uncropped photos wall.",
+    "originalProgram": "Windows File Explorer",
+    "originalAliases": ["file explorer", "windows explorer", "explorer.exe", "directory opus"],
+    "originalLanguage": "C++",
+    "rustNote": "Native Windows file explorer written in Rust and GPUI with zero telemetry, ads, or accounts.",
+    "category": "System & Desktop",
+    "tags": ["windows", "file-manager", "gpui", "search"],
+    "license": "AGPL-3.0",
+    "platforms": ["Windows"],
+    "icon": "folder_copy",
+    "highlights": [
+      "Keeps listing, sorting, thumbnails, and file operations off the UI thread",
+      "Customizable workspaces, vertical sidebars, dual-pane sync, and instant drive index search",
+      "Isolates shell extensions in a separate process so third-party bugs cannot crash the app"
+    ]
   }
 ]
