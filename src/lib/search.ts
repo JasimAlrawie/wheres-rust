@@ -8,14 +8,6 @@ export const CATEGORIES: string[] = [
   ...Array.from(new Set(APPS.map((app) => app.category))),
 ];
 
-export const QUICK_ORIGINAL_LOOKUPS: string[] = [
-  'capcut',
-  'explorer.exe',
-  'photoshop',
-  'premiere pro',
-  'lightroom',
-];
-
 function normalize(value: string): string {
   return value.trim().toLowerCase();
 }

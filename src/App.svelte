@@ -5,7 +5,6 @@
   import {
     APPS,
     CATEGORIES,
-    QUICK_ORIGINAL_LOOKUPS,
     matchesOriginalProgram,
     searchAndFilterApps,
   } from './lib/search';
@@ -15,35 +14,76 @@
   let selectedCategory = $state('All');
   let sortMode = $state<SortMode>('featured');
   let selectedApp = $state<AppEntry | null>(null);
-  let darkMode = $state(true);
+  let storedScheme = $state<'light' | 'dark' | null>(null);
+  let systemDark = $state(true);
   let searchInputEl: HTMLInputElement | undefined = $state();
 
-  $effect(() => {
-    const savedTheme = localStorage.getItem('wheres-rust-theme');
-    if (savedTheme === 'light') {
-      darkMode = false;
-    } else if (savedTheme === 'dark') {
-      darkMode = true;
-    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-      darkMode = false;
+  const darkMode = $derived(storedScheme ? storedScheme === 'dark' : systemDark);
+
+  function readStoredScheme(): 'light' | 'dark' | null {
+    try {
+      const value = localStorage.getItem('color-scheme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch {
+      return null;
     }
+  }
+
+  function applyColorScheme(override: 'light' | 'dark' | null, isDark: boolean) {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (meta) {
+      meta.content = override ?? 'light dark';
+    }
+    document.documentElement.classList.toggle('dark', isDark);
+  }
+
+  function toggleColorScheme() {
+    const nextScheme: 'light' | 'dark' = darkMode ? 'light' : 'dark';
+    const systemScheme: 'light' | 'dark' = systemDark ? 'dark' : 'light';
+
+    if (nextScheme === systemScheme) {
+      storedScheme = null;
+      try {
+        localStorage.removeItem('color-scheme');
+      } catch {
+        // Ignore storage restrictions
+      }
+    } else {
+      storedScheme = nextScheme;
+      try {
+        localStorage.setItem('color-scheme', nextScheme);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  $effect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    systemDark = media.matches;
+    storedScheme = readStoredScheme();
+
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      systemDark = event.matches;
+    };
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === 'color-scheme') {
+        storedScheme = readStoredScheme();
+      }
+    };
+
+    media.addEventListener('change', handleMediaChange);
+    window.addEventListener('storage', handleStorage);
+
+    return () => {
+      media.removeEventListener('change', handleMediaChange);
+      window.removeEventListener('storage', handleStorage);
+    };
   });
 
   $effect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      root.classList.remove('light');
-      document.body.className =
-        'bg-zinc-950 text-zinc-100 antialiased selection:bg-orange-500/30 selection:text-orange-200';
-      localStorage.setItem('wheres-rust-theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
-      document.body.className =
-        'bg-zinc-50 text-zinc-900 antialiased selection:bg-orange-500/20 selection:text-orange-900';
-      localStorage.setItem('wheres-rust-theme', 'light');
-    }
+    applyColorScheme(storedScheme, darkMode);
   });
 
   const results = $derived(
@@ -73,11 +113,6 @@
     sortMode = 'featured';
   }
 
-  function handleQuickLookup(term: string) {
-    searchQuery = term;
-    selectedCategory = 'All';
-  }
-
   function handleGlobalKeydown(event: KeyboardEvent) {
     if (
       event.key === '/' &&
@@ -100,11 +135,11 @@
   >
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-sm shadow-orange-500/20"
-        >
-          <Icon name="terminal" class="text-[22px]" />
-        </div>
+        <img
+          src={`${import.meta.env.BASE_URL}favicon.svg`}
+          alt="Where's Rust? logo"
+          class="h-10 w-10 shrink-0 rounded-xl shadow-sm"
+        />
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-zinc-900 sm:text-lg dark:text-zinc-50">
@@ -124,7 +159,7 @@
 
       <button
         type="button"
-        onclick={() => (darkMode = !darkMode)}
+        onclick={toggleColorScheme}
         class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
         aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
         title={darkMode ? 'Light mode' : 'Dark mode'}
@@ -141,14 +176,9 @@
     >
       <div class="flex flex-col gap-4">
         <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 class="text-sm font-semibold text-zinc-900 sm:text-base dark:text-zinc-100">
-              Find open-source Rust apps by original program or name
-            </h2>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400">
-              Search what you already use (like <code class="font-mono text-orange-600 dark:text-orange-400">capcut</code>, <code class="font-mono text-orange-600 dark:text-orange-400">explorer.exe</code>, <code class="font-mono text-orange-600 dark:text-orange-400">photoshop</code>, <code class="font-mono text-orange-600 dark:text-orange-400">lightroom</code>) or browse below.
-            </p>
-          </div>
+          <h2 class="text-sm font-semibold text-zinc-900 sm:text-base dark:text-zinc-100">
+            Find open-source Rust apps by original program or name
+          </h2>
           <span class="hidden items-center gap-1 text-xs text-zinc-400 sm:inline-flex">
             Press
             <kbd
@@ -244,37 +274,11 @@
               <Icon name="search_off" class="shrink-0 text-[20px] text-zinc-400" />
               <span>
                 No Rust version or app matching <strong>"{searchQuery.trim()}"</strong> was found in
-                <code class="font-mono">apps.json</code>. Try searching for
-                <button
-                  type="button"
-                  onclick={() => handleQuickLookup('photoshop')}
-                  class="font-semibold text-orange-600 underline dark:text-orange-400"
-                >
-                  photoshop
-                </button>
-                or reset filters.
+                <code class="font-mono">apps.json</code>.
               </span>
             </div>
           {/if}
         {/if}
-
-        <!-- Quick Original Program Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="shrink-0 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-            Quick lookup:
-          </span>
-          {#each QUICK_ORIGINAL_LOOKUPS as term}
-            <button
-              type="button"
-              onclick={() => handleQuickLookup(term)}
-              class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition {searchQuery.trim().toLowerCase() === term
-                ? 'border-orange-500 bg-orange-500 text-white dark:text-zinc-950'
-                : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800'}"
-            >
-              {term}
-            </button>
-          {/each}
-        </div>
       </div>
     </section>
 

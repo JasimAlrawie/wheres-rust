@@ -140,13 +140,12 @@ Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/t
 
 1. Fork the repository and create a new branch.
 2. Add your entry to [`src/data/apps.json`](src/data/apps.json) with valid JSON syntax and an accurate `repoUrl` and `license`.
-3. Optionally add a well-known alias to `QUICK_ORIGINAL_LOOKUPS` in [`src/lib/search.ts`](src/lib/search.ts) if appropriate.
-4. Run checks and build locally to ensure there are no schema or TypeScript errors:
+3. Run checks and build locally to ensure there are no schema or TypeScript errors:
    ```bash
    bun run check
    bun run build
    ```
-5. Open a pull request describing the app you added.
+4. Open a pull request describing the app you added.
 
 ## License
 

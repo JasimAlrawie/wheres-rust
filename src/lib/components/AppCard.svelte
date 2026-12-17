@@ -71,7 +71,7 @@
       {app.description}
     </p>
 
-    <!-- Platforms & Tags -->
+    <!-- Tags -->
     <div class="mt-3.5 flex flex-wrap items-center gap-1.5">
       {#each app.tags.slice(0, 3) as tag}
         <span
@@ -80,13 +80,18 @@
           #{tag}
         </span>
       {/each}
-      <span
-        class="ml-auto inline-flex items-center gap-1 text-[11px] text-zinc-500 dark:text-zinc-400"
-        title="Supported Platforms"
-      >
-        <Icon name="devices" class="text-[14px]" />
-        {app.platforms.join(', ')}
-      </span>
+    </div>
+
+    <!-- Supported Platforms -->
+    <div class="mt-2.5 flex flex-wrap items-center gap-1.5" aria-label="Supported platforms">
+      <Icon name="devices" class="mr-0.5 shrink-0 text-[15px] text-zinc-400" />
+      {#each app.platforms as platform}
+        <span
+          class="inline-flex items-center rounded-md border border-zinc-200/80 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-300"
+        >
+          {platform}
+        </span>
+      {/each}
     </div>
   </div>
 
