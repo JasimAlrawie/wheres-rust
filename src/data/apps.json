@@ -180,5 +180,171 @@
       "Customizable workspaces, vertical sidebars, dual-pane sync, and instant drive index search",
       "Isolates shell extensions in a separate process so third-party bugs cannot crash the app"
     ]
+  },
+  {
+    "id": "artcraft",
+    "name": "ArtCraft",
+    "repoUrl": "https://github.com/storytold/artcraft",
+    "homepageUrl": "https://getartcraft.com",
+    "description": "Open-source crafting engine and creative IDE for artists, designers, and filmmakers to compose 2D/3D scenes, pose characters, place cameras, and direct interactive AI image and video generation.",
+    "originalProgram": "Adobe Creative Cloud / ComfyUI",
+    "originalAliases": ["adobe creative cloud", "comfyui", "runway", "midjourney", "creative suite"],
+    "originalLanguage": "C++ / Python",
+    "rustNote": "Rust-based creative IDE and core engine powering the Storytold Craft suite (PhotoCraft, FilmCraft, LightCraft, and more).",
+    "category": "Photo & Design",
+    "tags": ["creative-ide", "2d-3d", "ai-studio", "filmmaking"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "icon": "brush",
+    "highlights": [
+      "Compose scenes in 2D, stage them in 3D, pose characters, and place cameras for repeatable outputs",
+      "Built primarily in Rust with native desktop packages across Linux, macOS, and Windows",
+      "Hub for the open-source Storytold Craft suite alongside PhotoCraft, FilmCraft, and LightCraft"
+    ]
+  },
+  {
+    "id": "rustdesk",
+    "name": "RustDesk",
+    "repoUrl": "https://github.com/rustdesk/rustdesk",
+    "homepageUrl": "https://rustdesk.com",
+    "description": "Open-source remote desktop application designed for self-hosting with P2P end-to-end encryption, file transfer, and cross-platform control as an alternative to TeamViewer.",
+    "originalProgram": "TeamViewer",
+    "originalAliases": ["teamviewer", "anydesk", "parsec", "remote desktop", "vnc"],
+    "originalLanguage": "C++",
+    "rustNote": "Open-source remote desktop suite built with a Rust core and Flutter UI, supporting self-hosted relay/rendezvous servers.",
+    "category": "System & Desktop",
+    "tags": ["remote-desktop", "self-hosted", "p2p", "e2ee"],
+    "license": "AGPL-3.0",
+    "platforms": ["Linux", "macOS", "Windows", "Android", "iOS", "Web"],
+    "icon": "screen_share",
+    "highlights": [
+      "Full control over data by self-hosting your own rendezvous and relay servers",
+      "End-to-end encrypted P2P connections based on NaCl with built-in file transfer",
+      "Cross-platform clients across desktop, mobile (Android/iOS), and Web"
+    ]
+  },
+  {
+    "id": "wordcraft",
+    "name": "WordCraft",
+    "repoUrl": "https://github.com/storytold/wordcraft",
+    "description": "Open-source, clean-room word processor written from scratch in pure Rust featuring full .docx support, PDF export, track changes, mail merge, a CLI converter, and an MCP server bridge.",
+    "originalProgram": "Microsoft Word",
+    "originalAliases": ["word", "microsoft word", "ms word", "libreoffice writer", "google docs", "docx"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust word processor in the ArtCraft suite with native desktop UI, wordcraft-cli, and MCP automation.",
+    "category": "Office & Productivity",
+    "tags": ["word-processor", "docx", "pure-rust", "mcp"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "installCommand": "cargo run --release -p wordcraft -- --sample",
+    "icon": "description",
+    "highlights": [
+      "Full .docx read/write, legacy .doc import, fast PDF export, and ODT/RTF/HTML/Markdown support",
+      "Familiar ribbon UI with styles gallery, track changes, comments, mail merge, and document inspector",
+      "Includes wordcraft-cli for headless conversions and an MCP server for structured AI editing"
+    ]
+  },
+  {
+    "id": "vectorcraft",
+    "name": "VectorCraft",
+    "repoUrl": "https://github.com/storytold/vectorcraft",
+    "description": "Open-source vector art and design tool written from scratch in pure Rust with multithreaded WebGPU/WebGL2 rendering, exact curve booleans, SVG/PDF/.ai support, and MCP control.",
+    "originalProgram": "Adobe Illustrator",
+    "originalAliases": ["illustrator", "adobe illustrator", "inkscape", "affinity designer", "figma", "svg"],
+    "originalLanguage": "C++",
+    "rustNote": "Pure Rust vector illustration app with WebGPU/WebGL2 rendering, desktop apps, and a WebAssembly build.",
+    "category": "Photo & Design",
+    "tags": ["vector-art", "svg", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "draw",
+    "highlights": [
+      "Multithreaded SIMD + WebGPU/WebGL2 rendering handles tens of thousands of shapes smoothly",
+      "Pen tool, Pathfinder, exact curve booleans, smart guides, layers, and SVG/PDF/.ai import-export",
+      "Built-in JSON control channel and MCP server allow AI agents to draw and export artwork"
+    ]
+  },
+  {
+    "id": "effectcraft",
+    "name": "EffectCraft",
+    "repoUrl": "https://github.com/storytold/effectcraft",
+    "description": "Open-source motion graphics, VFX, and compositing tool written from scratch in pure Rust featuring layered timelines, keyframing, graph editors, and headless CLI/JSON rendering.",
+    "originalProgram": "Adobe After Effects",
+    "originalAliases": ["after effects", "adobe after effects", "motion graphics", "vfx", "nuke", "natron"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust motion graphics and compositing engine with desktop installers and a WebAssembly build.",
+    "category": "Video & Media",
+    "tags": ["motion-graphics", "vfx", "compositing", "pure-rust", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo run --release -p effectcraft",
+    "icon": "animation",
+    "highlights": [
+      "Engine-first compositor supporting solids, shapes, text, footage, pre-comps, keyframes, and graph editor",
+      "Includes effectcraft-cli and a JSON-lines control channel for headless rendering and automation",
+      "Ships across macOS, Windows, Linux, and WebAssembly (Wasm)"
+    ]
+  },
+  {
+    "id": "gridcraft",
+    "name": "GridCraft",
+    "repoUrl": "https://github.com/storytold/gridcraft",
+    "description": "Open-source, clean-room spreadsheet written in pure Rust by ArtCraft with native .xlsx round-tripping, 500+ Excel-compatible formula functions, dynamic arrays, charts, and MCP support.",
+    "originalProgram": "Microsoft Excel",
+    "originalAliases": ["excel", "microsoft excel", "ms excel", "google sheets", "libreoffice calc", "xlsx"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust spreadsheet with desktop, CLI (gridcraft-cli), and WebAssembly (gridcraft-web) builds.",
+    "category": "Office & Productivity",
+    "tags": ["spreadsheet", "xlsx", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "table_chart",
+    "highlights": [
+      "Full dependency-graph engine with 500+ functions, dynamic arrays, spilling, lambda/map, and PivotTables",
+      "Native .xlsx round-trip preserving styles, themes, data validation, comments, and sparklines",
+      "Virtualized grid with instant copy-on-write undo, charts, CLI, and MCP automation"
+    ]
+  },
+  {
+    "id": "cadcraft",
+    "name": "CADCraft",
+    "repoUrl": "https://github.com/storytold/cadcraft",
+    "homepageUrl": "https://cadcraft.org",
+    "description": "Open-source, clean-room 2D CAD and drafting application written in pure Rust with parametric constraints, DXF/DWG support, command-line drafting, and an MCP server.",
+    "originalProgram": "AutoCAD",
+    "originalAliases": ["autocad", "librecad", "qcad", "draftsight", "dwg", "dxf", "cad"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust 2D CAD application with native desktop builds, cadcraft-cli, and WebAssembly support.",
+    "category": "CAD & 3D",
+    "tags": ["cad", "drafting", "dxf", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "architecture",
+    "highlights": [
+      "Reads/writes DXF (R12–2018), opens DWG (R13–2018), and exports PDF, SVG, and PNG",
+      "Parametric geometric/dimensional constraints, object snaps, layers, blocks, hatches, and associative dimensions",
+      "Includes cadcraft-cli, JSON control channel, and MCP server for automated drafting"
+    ]
+  },
+  {
+    "id": "sculta",
+    "name": "Sculta",
+    "repoUrl": "https://github.com/wrong-nebula/sculta",
+    "homepageUrl": "https://sculta.org",
+    "description": "1.2 MB pure-Rust 3D modeling and B-rep CAD engine built for AI agents as an independent alternative to headless Blender, featuring pipeline syntax, CLI, and an MCP server.",
+    "originalProgram": "Headless Blender",
+    "originalAliases": ["blender", "headless blender", "openscad", "cadquery", "3d modeling", "b-rep"],
+    "originalLanguage": "C / C++ / Python",
+    "rustNote": "Lightweight pure-Rust B-rep 3D modeling kernel (CLI, MCP server, and sculta-3d WASM/npm package) replacing heavy headless Blender pipelines.",
+    "category": "CAD & 3D",
+    "tags": ["3d-modeling", "b-rep", "mcp", "pure-rust", "wasm"],
+    "license": "GPL-3.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "view_in_ar",
+    "highlights": [
+      "Text-based Sculta-Pipe syntax with semantic selectors (top_rim, vertical, sides) instead of fragile indices",
+      "Double-precision watertight mesh kernel exporting GLB, OBJ, STL, 3MF, and STEP (.stp) files",
+      "Zero-GPU software rasterizer for instant PNG renders, SVG blueprints, and sculta-mcp tools"
+    ]
   }
 ]

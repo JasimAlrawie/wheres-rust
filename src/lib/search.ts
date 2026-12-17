@@ -1,11 +1,25 @@
 import appsRaw from '../data/apps.json';
 import type { AppEntry, SearchResult, SortMode } from './types';
 
-export const APPS: AppEntry[] = appsRaw as AppEntry[];
+export const APPS: AppEntry[] = [...(appsRaw as AppEntry[])].reverse();
 
 export const CATEGORIES: string[] = [
   'All',
   ...Array.from(new Set(APPS.map((app) => app.category))),
+];
+
+const PLATFORM_ORDER = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Web'];
+
+export const PLATFORMS: string[] = [
+  'All',
+  ...Array.from(new Set(APPS.flatMap((app) => app.platforms))).sort((a, b) => {
+    const ia = PLATFORM_ORDER.indexOf(a);
+    const ib = PLATFORM_ORDER.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  }),
 ];
 
 function normalize(value: string): string {
@@ -29,12 +43,16 @@ export function isExactOriginalMatch(entry: AppEntry, query: string): boolean {
 export function searchAndFilterApps(options: {
   query: string;
   category: string;
+  platform: string;
   sortMode: SortMode;
 }): SearchResult[] {
   const q = normalize(options.query);
 
   const filtered = APPS.filter((entry) => {
     if (options.category !== 'All' && entry.category !== options.category) {
+      return false;
+    }
+    if (options.platform !== 'All' && !entry.platforms.includes(options.platform)) {
       return false;
     }
     return true;
@@ -107,7 +125,7 @@ export function searchAndFilterApps(options: {
         return a.entry.name.localeCompare(b.entry.name);
       case 'original':
         return a.entry.originalProgram.localeCompare(b.entry.originalProgram);
-      case 'featured':
+      case 'recent':
       default:
         return 0;
     }

@@ -5,6 +5,7 @@
   import {
     APPS,
     CATEGORIES,
+    PLATFORMS,
     matchesOriginalProgram,
     searchAndFilterApps,
   } from './lib/search';
@@ -12,7 +13,8 @@
 
   let searchQuery = $state('');
   let selectedCategory = $state('All');
-  let sortMode = $state<SortMode>('featured');
+  let selectedPlatform = $state('All');
+  let sortMode = $state<SortMode>('recent');
   let selectedApp = $state<AppEntry | null>(null);
   let storedScheme = $state<'light' | 'dark' | null>(null);
   let systemDark = $state(true);
@@ -90,6 +92,7 @@
     searchAndFilterApps({
       query: searchQuery,
       category: selectedCategory,
+      platform: selectedPlatform,
       sortMode,
     })
   );
@@ -104,13 +107,16 @@
   const primaryLookup = $derived(originalLookupMatches[0] ?? null);
 
   const hasActiveFilters = $derived(
-    searchQuery.trim().length > 0 || selectedCategory !== 'All'
+    searchQuery.trim().length > 0 ||
+      selectedCategory !== 'All' ||
+      selectedPlatform !== 'All'
   );
 
   function resetFilters() {
     searchQuery = '';
     selectedCategory = 'All';
-    sortMode = 'featured';
+    selectedPlatform = 'All';
+    sortMode = 'recent';
   }
 
   function handleGlobalKeydown(event: KeyboardEvent) {
@@ -282,19 +288,56 @@
       </div>
     </section>
 
-    <!-- Category Filters & Sort Bar -->
-    <section class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <!-- Category, OS Filters & Sort Bar -->
+    <section class="mt-5 flex flex-col gap-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+          <Icon name="filter_list" class="shrink-0 text-[18px] text-zinc-400" />
+          {#each CATEGORIES as category}
+            <button
+              type="button"
+              onclick={() => (selectedCategory = category)}
+              class="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition {selectedCategory === category
+                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-orange-500 dark:bg-orange-500 dark:text-zinc-950'
+                : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:bg-zinc-800'}"
+            >
+              {category}
+            </button>
+          {/each}
+        </div>
+
+        <div class="flex items-center justify-between gap-3 sm:justify-end">
+          <span class="text-xs text-zinc-500 dark:text-zinc-400">
+            Showing <strong class="text-zinc-900 dark:text-zinc-100">{results.length}</strong> of {APPS.length}
+          </span>
+
+          <div class="flex items-center gap-1.5">
+            <Icon name="sort" class="text-[18px] text-zinc-400" />
+            <select
+              bind:value={sortMode}
+              aria-label="Sort apps"
+              class="min-h-9 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-orange-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            >
+              <option value="recent">Sort: Recently Added</option>
+              <option value="name">Sort: App Name (A–Z)</option>
+              <option value="original">Sort: Original Program (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- OS Filter Rail -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-        <Icon name="filter_list" class="shrink-0 text-[18px] text-zinc-400" />
-        {#each CATEGORIES as category}
+        <Icon name="devices" class="shrink-0 text-[18px] text-zinc-400" />
+        {#each PLATFORMS as platform}
           <button
             type="button"
-            onclick={() => (selectedCategory = category)}
-            class="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition {selectedCategory === category
-              ? 'border-zinc-900 bg-zinc-900 text-white dark:border-orange-500 dark:bg-orange-500 dark:text-zinc-950'
+            onclick={() => (selectedPlatform = platform)}
+            class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition {selectedPlatform === platform
+              ? 'border-orange-500/60 bg-orange-500/15 text-orange-700 dark:text-orange-300'
               : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:bg-zinc-800'}"
           >
-            {category}
+            {platform === 'All' ? 'All OS' : platform}
           </button>
         {/each}
 
@@ -302,31 +345,12 @@
           <button
             type="button"
             onclick={resetFilters}
-            class="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <Icon name="restart_alt" class="text-[15px]" />
             <span>Reset</span>
           </button>
         {/if}
-      </div>
-
-      <div class="flex items-center justify-between gap-3 sm:justify-end">
-        <span class="text-xs text-zinc-500 dark:text-zinc-400">
-          Showing <strong class="text-zinc-900 dark:text-zinc-100">{results.length}</strong> of {APPS.length}
-        </span>
-
-        <div class="flex items-center gap-1.5">
-          <Icon name="sort" class="text-[18px] text-zinc-400" />
-          <select
-            bind:value={sortMode}
-            aria-label="Sort apps"
-            class="min-h-9 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-orange-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="name">Sort: App Name (A–Z)</option>
-            <option value="original">Sort: Original Program (A–Z)</option>
-          </select>
-        </div>
       </div>
     </section>
 
@@ -357,7 +381,7 @@
           No matching open-source apps found
         </h3>
         <p class="mt-1 max-w-md text-sm text-zinc-500 dark:text-zinc-400">
-          Try clearing your search query or switching category filters.
+          Try clearing your search query or switching category and OS filters.
         </p>
         <button
           type="button"
