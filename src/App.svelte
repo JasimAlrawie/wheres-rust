@@ -163,15 +163,30 @@
         </div>
       </div>
 
-      <button
-        type="button"
-        onclick={toggleColorScheme}
-        class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
-        aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
-        title={darkMode ? 'Light mode' : 'Dark mode'}
-      >
-        <Icon name={darkMode ? 'light_mode' : 'dark_mode'} class="text-[20px]" />
-      </button>
+      <div class="flex shrink-0 items-center gap-2">
+        <a
+          href="https://github.com/JasimAlrawie/wheres-rust"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-semibold text-zinc-700 transition hover:border-orange-500/40 hover:bg-orange-500/10 hover:text-orange-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10 dark:hover:text-orange-300"
+          aria-label="Star Where's Rust? on GitHub"
+          title="Star on GitHub"
+        >
+          <Icon name="star" filled class="text-[18px] text-amber-500" />
+          <span class="hidden sm:inline">Star on GitHub</span>
+          <span class="sm:hidden">Star</span>
+        </a>
+
+        <button
+          type="button"
+          onclick={toggleColorScheme}
+          class="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          aria-label={darkMode ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={darkMode ? 'Light mode' : 'Dark mode'}
+        >
+          <Icon name={darkMode ? 'light_mode' : 'dark_mode'} class="text-[20px]" />
+        </button>
+      </div>
     </div>
   </header>
 
@@ -394,18 +409,6 @@
       </section>
     {/if}
   </main>
-
-  <footer
-    class="border-t border-zinc-200/80 bg-white/50 py-5 text-center text-xs text-zinc-500 dark:border-zinc-800/80 dark:bg-zinc-950 dark:text-zinc-400"
-  >
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6">
-      <p>
-        <strong>Where's Rust?</strong> — Data loaded client-side from
-        <code class="rounded bg-zinc-200/70 px-1.5 py-0.5 font-mono text-[11px] dark:bg-zinc-800">src/data/apps.json</code>
-      </p>
-      <p>Built with Svelte 5, Tailwind CSS, Material Symbols &amp; Bun</p>
-    </div>
-  </footer>
 </div>
 
 <AppDetailModal app={selectedApp} onClose={() => (selectedApp = null)} />

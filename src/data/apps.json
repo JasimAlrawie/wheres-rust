@@ -13,7 +13,7 @@
     "tags": ["video-editor", "mcp", "local-ai", "offline"],
     "license": "AGPL-3.0",
     "platforms": ["Linux", "macOS", "Windows", "Android"],
-    "icon": "movie",
+    "icon": "https://camo.githubusercontent.com/940388030d1dd7b988113ab75968a88b05c2ca49c207e9fda667a9fd2fb7b6e8/68747470733a2f2f63646e2e6a7364656c6976722e6e65742f67682f6a756230742f436f6e636174406d61696e2f6173736574732f636f6e6361742d6d61726b2d6461726b2e706e67",
     "highlights": [
       "100% local and private with no accounts, watermarks, or cloud uploads",
       "Built-in MCP server (concat --mcp) and JSON-RPC API for AI-driven editing",
@@ -33,7 +33,7 @@
     "tags": ["windows", "shell", "file-manager", "ntfs-search"],
     "license": "MIT / Apache-2.0",
     "platforms": ["Windows"],
-    "icon": "desktop_windows",
+    "icon": "https://github.com/Lemxy/WinRust/raw/main/assets/logo.svg",
     "highlights": [
       "Bundles topbar, rust-explorer, Alt+Space NTFS search, rtaskmgr-win32, and rs-du",
       "Avoids heavy .NET or Electron runtimes for low RAM and CPU overhead",
@@ -54,7 +54,7 @@
     "license": "Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
     "installCommand": "cargo run --release -p photocraft",
-    "icon": "palette",
+    "icon": "https://github.com/storytold/photocraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.photocraft.png",
     "highlights": [
       "Opens, edits, and saves layered Photoshop (.psd) documents natively",
       "Every edit action is command-driven—controllable via GUI, CLI, JSON, or MCP",
@@ -74,7 +74,7 @@
     "tags": ["video-editor", "nle", "gpu", "pure-rust", "wasm"],
     "license": "Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
-    "icon": "videocam",
+    "icon": "https://github.com/storytold/filmcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.filmcraft.png",
     "highlights": [
       "Integer time math avoids frame drift alongside linear-light GPU compositing",
       "Custom pure-Rust support for codecs and containers (H.264, HEVC, ProRes, MP4, MKV)",
@@ -94,7 +94,7 @@
     "tags": ["raw-editor", "photography", "non-destructive", "pure-rust", "wasm"],
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
-    "icon": "tune",
+    "icon": "https://github.com/storytold/lightcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.lightcraft.png",
     "highlights": [
       "Native Rust decoders for DNG, CR2, ARW, NEF, RAF (including X-Trans), and ORF",
       "Scene-referred wide-gamut 32-bit float pipeline with 3-way color wheels and smart masks",
@@ -114,7 +114,7 @@
     "tags": ["windows", "task-manager", "gpui", "mcp"],
     "license": "AGPL-3.0",
     "platforms": ["Windows"],
-    "icon": "monitoring",
+    "icon": "https://github.com/Ray-lea/Argus/raw/main/resources/logo.svg",
     "highlights": [
       "Displays CPU temperatures, per-core clocks, GPU/network stats, and disk SMART health",
       "Keeps resource history timelines so you can inspect the busiest processes at any past moment",
@@ -174,7 +174,7 @@
     "tags": ["windows", "file-manager", "gpui", "search"],
     "license": "AGPL-3.0",
     "platforms": ["Windows"],
-    "icon": "folder_copy",
+    "icon": "https://github.com/Koimsurai/Arke/raw/main/crates/app/assets/brand/arke.svg",
     "highlights": [
       "Keeps listing, sorting, thumbnails, and file operations off the UI thread",
       "Customizable workspaces, vertical sidebars, dual-pane sync, and instant drive index search",
@@ -237,7 +237,7 @@
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows"],
     "installCommand": "cargo run --release -p wordcraft -- --sample",
-    "icon": "description",
+    "icon": "https://github.com/storytold/wordcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.wordcraft.png",
     "highlights": [
       "Full .docx read/write, legacy .doc import, fast PDF export, and ODT/RTF/HTML/Markdown support",
       "Familiar ribbon UI with styles gallery, track changes, comments, mail merge, and document inspector",
@@ -257,7 +257,7 @@
     "tags": ["vector-art", "svg", "pure-rust", "mcp", "wasm"],
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
-    "icon": "draw",
+    "icon": "https://github.com/storytold/vectorcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.vectorcraft.png",
     "highlights": [
       "Multithreaded SIMD + WebGPU/WebGL2 rendering handles tens of thousands of shapes smoothly",
       "Pen tool, Pathfinder, exact curve booleans, smart guides, layers, and SVG/PDF/.ai import-export",
@@ -278,7 +278,7 @@
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
     "installCommand": "cargo run --release -p effectcraft",
-    "icon": "animation",
+    "icon": "https://github.com/storytold/effectcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.effectcraft.png",
     "highlights": [
       "Engine-first compositor supporting solids, shapes, text, footage, pre-comps, keyframes, and graph editor",
       "Includes effectcraft-cli and a JSON-lines control channel for headless rendering and automation",
@@ -298,7 +298,7 @@
     "tags": ["spreadsheet", "xlsx", "pure-rust", "mcp", "wasm"],
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
-    "icon": "table_chart",
+    "icon": "https://github.com/storytold/gridcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.gridcraft.png",
     "highlights": [
       "Full dependency-graph engine with 500+ functions, dynamic arrays, spilling, lambda/map, and PivotTables",
       "Native .xlsx round-trip preserving styles, themes, data validation, comments, and sparklines",
@@ -319,7 +319,7 @@
     "tags": ["cad", "drafting", "dxf", "pure-rust", "mcp", "wasm"],
     "license": "MIT / Apache-2.0",
     "platforms": ["Linux", "macOS", "Windows", "Web"],
-    "icon": "architecture",
+    "icon": "https://github.com/storytold/cadcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.cadcraft.png",
     "highlights": [
       "Reads/writes DXF (R12–2018), opens DWG (R13–2018), and exports PDF, SVG, and PNG",
       "Parametric geometric/dimensional constraints, object snaps, layers, blocks, hatches, and associative dimensions",

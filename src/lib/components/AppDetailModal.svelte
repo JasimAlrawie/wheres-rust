@@ -95,6 +95,7 @@
           <AppIcon
             icon={app.icon}
             fallbackIcon={app.fallbackIcon}
+            repoUrl={app.repoUrl}
             alt="{app.name} icon"
             imgClass="h-full w-full object-cover"
             iconClass="text-[26px]"

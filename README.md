@@ -103,10 +103,11 @@ Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/t
 
 ### 2. Icon Behavior (`icon` & `fallbackIcon`)
 
-[`AppIcon.svelte`](src/lib/components/AppIcon.svelte) handles icons automatically:
+[`AppIcon.svelte`](src/lib/components/AppIcon.svelte) resolves icons in the following priority order:
 
-- **Image URL**: If `icon` starts with `http://`, `https://`, `data:image/`, `/`, or ends with an image extension (`.png`, `.jpg`, `.jpeg`, `.svg`, `.webp`, `.gif`, `.ico`), it renders an `<img>`. If that image fails to load, it gracefully falls back to `fallbackIcon` (or `"deployed_code"`).
-- **Material Symbol**: If `icon` is a Material Symbols ligature name (such as `"movie"`, `"palette"`, or `"tune"`), it renders the bundled vector symbol directly.
+1. **Explicit Image URL**: If `icon` is an image URL (`http://`, `https://`, `data:image/`, `/`, or `.png`/`.jpg`/`.svg`/`.webp`/`.gif`/`.ico`), it renders that image.
+2. **GitHub Publisher Avatar**: If no image URL is provided in `icon` (or if the explicit image fails to load), it extracts the owner/organization from `repoUrl` (`https://github.com/<owner>.png?size=128`) and displays the publisher's GitHub avatar.
+3. **Material Symbol Fallback**: If `repoUrl` is not a GitHub repository or the GitHub avatar fails to load, it falls back to the Material Symbol name in `icon` (if provided), `fallbackIcon`, or `"deployed_code"`.
 
 ### 3. Example Entry
 
