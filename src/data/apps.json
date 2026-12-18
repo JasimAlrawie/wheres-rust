@@ -346,5 +346,108 @@
       "Double-precision watertight mesh kernel exporting GLB, OBJ, STL, 3MF, and STEP (.stp) files",
       "Zero-GPU software rasterizer for instant PNG renders, SVG blueprints, and sculta-mcp tools"
     ]
+  },
+  {
+    "id": "pdfcraft",
+    "name": "PdfCraft",
+    "repoUrl": "https://github.com/storytold/pdfcraft",
+    "description": "Open-source PDF reader, editor, and workbench written from scratch in pure Rust with copy-on-write incremental saves, redaction, form filling, AES-256 encryption, and MCP support.",
+    "originalProgram": "Adobe Acrobat",
+    "originalAliases": ["acrobat", "adobe acrobat", "pdf", "pdf editor", "foxit", "sumatra pdf"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust ISO 32000 PDF reader and editor in the ArtCraft suite with desktop, CLI, and WebAssembly builds.",
+    "category": "Office & Productivity",
+    "tags": ["pdf", "editor", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo run --release -p pdfcraft",
+    "icon": "https://github.com/storytold/pdfcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png",
+    "fallbackIcon": "picture_as_pdf",
+    "highlights": [
+      "Engine-first ISO 32000 implementation in pure Rust with zero telemetry and no accounts",
+      "Supports page splitting/reordering, redaction, form filling, layer management, and AES-256 encryption",
+      "Copy-on-write incremental saves plus CLI and local MCP agent automation"
+    ]
+  },
+  {
+    "id": "deckcraft",
+    "name": "DeckCraft",
+    "repoUrl": "https://github.com/storytold/deckcraft",
+    "description": "Open-source, clean-room presentation and slide-show application written in pure Rust with native .pptx compatibility, Morph transitions, presenter view, CLI, and an MCP server.",
+    "originalProgram": "Microsoft PowerPoint",
+    "originalAliases": ["powerpoint", "microsoft powerpoint", "ms powerpoint", "keynote", "google slides", "pptx"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust presentation app in the ArtCraft suite with native desktop builds and WebAssembly browser support.",
+    "category": "Office & Productivity",
+    "tags": ["presentations", "pptx", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "icon": "https://github.com/storytold/deckcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.deckcraft.png",
+    "fallbackIcon": "slideshow",
+    "highlights": [
+      "Opens and saves PowerPoint (.pptx) files with slide masters, themes, charts, tables, and speaker notes",
+      "Supports Morph transitions, entrance/exit animations, full-screen slideshow, and presenter view",
+      "Engine-first command architecture with CLI, JSON control channel, and MCP server automation"
+    ]
+  },
+  {
+    "id": "turso",
+    "name": "Turso",
+    "repoUrl": "https://github.com/tursodatabase/turso",
+    "description": "In-process SQL database written in Rust: SQLite-compatible with experimental PostgreSQL protocol support, async I/O, and multi-language drivers.",
+    "originalProgram": "SQLite",
+    "originalAliases": ["sqlite", "sqlite3", "libsql", "postgres", "postgresql"],
+    "originalLanguage": "C",
+    "rustNote": "In-process SQLite-compatible SQL engine rewritten in Rust (with experimental Postgres support).",
+    "category": "Databases & Dev Tools",
+    "tags": ["database", "sql", "sqlite", "pure-rust"],
+    "license": "MIT",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "fallbackIcon": "database",
+    "highlights": [
+      "SQLite-compatible in-process SQL database written in Rust with async I/O",
+      "Experimental PostgreSQL protocol support alongside native Rust and JS/Go/Python bindings",
+      "Designed to embed cleanly or scale to millions of isolated databases"
+    ]
+  },
+  {
+    "id": "pgrust",
+    "name": "pgrust",
+    "repoUrl": "https://github.com/malisper/pgrust",
+    "description": "PostgreSQL rewritten in Rust for high-performance transactional and analytical workloads, supporting existing Postgres drivers, ORMs, and psql.",
+    "originalProgram": "PostgreSQL",
+    "originalAliases": ["postgres", "postgresql", "psql", "clickhouse"],
+    "originalLanguage": "C",
+    "rustNote": "Drop-in Rust rewrite of PostgreSQL engineered for both OLTP speed and analytical workloads.",
+    "category": "Databases & Dev Tools",
+    "tags": ["database", "postgres", "sql", "analytics"],
+    "license": "AGPL-3.0",
+    "platforms": ["Linux", "macOS"],
+    "fallbackIcon": "database",
+    "highlights": [
+      "Wire-compatible drop-in replacement supporting existing Postgres drivers, ORMs, and psql",
+      "Rewritten in Rust with modern query execution and caching for OLTP + analytics",
+      "Passes thousands of PostgreSQL regression tests while targeting ClickHouse-class analytical speed"
+    ]
+  },
+  {
+    "id": "rustwright",
+    "name": "rustwright",
+    "repoUrl": "https://github.com/Skyvern-AI/rustwright",
+    "description": "Playwright's API built on a native Rust Chrome DevTools Protocol (CDP) engine for Chromium browser automation in Python and Node.js without a driver subprocess (Alpha).",
+    "originalProgram": "Playwright",
+    "originalAliases": ["playwright", "puppeteer", "selenium", "cdp", "browser automation"],
+    "originalLanguage": "TypeScript / Node.js",
+    "rustNote": "Alpha native Rust CDP engine implementing the Playwright API for Python and Node.js with no Node driver subprocess.",
+    "category": "Databases & Dev Tools",
+    "tags": ["browser-automation", "playwright", "cdp", "mcp"],
+    "license": "MIT",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "fallbackIcon": "travel_explore",
+    "highlights": [
+      "Drop-in Playwright-compatible API for Python and Node.js backed by a native Rust CDP engine",
+      "Drives Chromium directly over CDP with no driver subprocess and lower memory overhead",
+      "Includes rustwright-cli and MCP server integration for automated workflows"
+    ]
   }
 ]

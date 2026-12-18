@@ -1,10 +1,11 @@
 <script lang="ts">
   import AppCard from './lib/components/AppCard.svelte';
   import AppDetailModal from './lib/components/AppDetailModal.svelte';
+  import CategorySelect from './lib/components/CategorySelect.svelte';
   import Icon from './lib/components/Icon.svelte';
   import {
     APPS,
-    CATEGORIES,
+    CATEGORY_OPTIONS,
     PLATFORMS,
     matchesOriginalProgram,
     searchAndFilterApps,
@@ -267,30 +268,13 @@
     {/if}
 
     <!-- Hero Search & Original Program Lookup -->
-    <section
-      class="rounded-3xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-none"
-    >
-      <div class="flex flex-col gap-4">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <h2 class="text-sm font-semibold text-zinc-900 sm:text-base dark:text-zinc-100">
-            Find open-source Rust apps by original program or name
-          </h2>
-          <span class="hidden items-center gap-1 text-xs text-zinc-400 sm:inline-flex">
-            Press
-            <kbd
-              class="rounded-md border border-zinc-300 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-            >
-              /
-            </kbd>
-            to search
-          </span>
-        </div>
-
-        <!-- Search Input -->
-        <div class="relative">
+    <section aria-label="Search open-source Rust apps" class="flex flex-col gap-3">
+      <!-- Search Input (Left) + Category Dropdown (Right) -->
+      <div class="flex flex-col gap-3 md:flex-row md:items-center">
+        <search class="relative block min-w-0 flex-1">
           <Icon
             name="search"
-            class="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[22px] text-zinc-400"
+            class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[22px] text-zinc-400"
           />
           <input
             bind:this={searchInputEl}
@@ -298,7 +282,7 @@
             type="search"
             placeholder="Search original program, Rust app, tag, or description..."
             aria-label="Search original program or open-source app"
-            class="h-12 w-full rounded-2xl border border-zinc-300 bg-zinc-50 pr-11 pl-11 text-sm text-zinc-900 placeholder-zinc-400 transition focus:border-orange-500 focus:bg-white focus:ring-3 focus:ring-orange-500/15 focus:outline-none sm:text-base dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-orange-500 dark:focus:bg-zinc-950"
+            class="h-12 w-full rounded-2xl border border-zinc-200 bg-white pr-11 pl-12 text-sm text-zinc-900 placeholder-zinc-400 shadow-xs transition hover:border-zinc-300 focus:border-orange-500 focus:ring-3 focus:ring-orange-500/15 focus:outline-none sm:text-base dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder-zinc-500 dark:hover:border-zinc-700 dark:focus:border-orange-500"
           />
           {#if searchQuery}
             <button
@@ -309,121 +293,96 @@
             >
               <Icon name="close" class="text-[18px]" />
             </button>
+          {:else}
+            <kbd
+              aria-hidden="true"
+              class="pointer-events-none absolute top-1/2 right-3.5 hidden -translate-y-1/2 rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-zinc-400 sm:inline-block dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-500"
+            >
+              /
+            </kbd>
           {/if}
+        </search>
+
+        <div class="shrink-0">
+          <CategorySelect options={CATEGORY_OPTIONS} bind:value={selectedCategory} />
         </div>
-
-        <!-- Instant Original Program Lookup Banner -->
-        {#if searchQuery.trim().length > 0}
-          {#if primaryLookup}
-            <div
-              class="flex flex-col justify-between gap-3 rounded-2xl border border-orange-500/30 bg-orange-500/10 p-3.5 sm:flex-row sm:items-center sm:p-4"
-            >
-              <div class="flex items-start gap-3">
-                <Icon
-                  name="check_circle"
-                  filled
-                  class="mt-0.5 shrink-0 text-[22px] text-orange-600 dark:text-orange-400"
-                />
-                <div class="text-xs sm:text-sm">
-                  <p class="font-semibold text-zinc-900 dark:text-zinc-100">
-                    <span>{primaryLookup.originalProgram}</span>
-                    <span class="mx-1.5 text-zinc-400">→</span>
-                    <span class="text-orange-700 dark:text-orange-300">
-                      Rust alternative: {primaryLookup.name}
-                    </span>
-                  </p>
-                  <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-300">
-                    {primaryLookup.rustNote}
-                    {#if originalLookupMatches.length > 1}
-                      <span class="ml-1 font-medium">
-                        (+{originalLookupMatches.length - 1} more matching program)
-                      </span>
-                    {/if}
-                  </p>
-                </div>
-              </div>
-
-              <div class="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onclick={() => (selectedApp = primaryLookup)}
-                  class="inline-flex min-h-9 items-center gap-1 rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-                >
-                  <Icon name="info" class="text-[16px]" />
-                  <span>Details</span>
-                </button>
-                <a
-                  href={primaryLookup.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-9 items-center gap-1 rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-orange-500 dark:text-zinc-950 dark:hover:bg-orange-400"
-                >
-                  <span>Repo</span>
-                  <Icon name="open_in_new" class="text-[15px]" />
-                </a>
-              </div>
-            </div>
-          {:else if results.length === 0}
-            <div
-              class="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-3.5 text-xs text-zinc-600 sm:text-sm dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-300"
-            >
-              <Icon name="search_off" class="shrink-0 text-[20px] text-zinc-400" />
-              <span>
-                No Rust version or app matching <strong>"{searchQuery.trim()}"</strong> was found in
-                <code class="font-mono">apps.json</code>.
-              </span>
-            </div>
-          {/if}
-        {/if}
       </div>
+
+      <!-- Instant Original Program Lookup Banner -->
+      {#if searchQuery.trim().length > 0}
+        {#if primaryLookup}
+          <div
+            class="flex flex-col justify-between gap-3 rounded-2xl border border-orange-500/30 bg-orange-500/10 p-3.5 sm:flex-row sm:items-center sm:p-4"
+          >
+            <div class="flex items-start gap-3">
+              <Icon
+                name="check_circle"
+                filled
+                class="mt-0.5 shrink-0 text-[22px] text-orange-600 dark:text-orange-400"
+              />
+              <div class="text-xs sm:text-sm">
+                <p class="font-semibold text-zinc-900 dark:text-zinc-100">
+                  <span>{primaryLookup.originalProgram}</span>
+                  <span class="mx-1.5 text-zinc-400">→</span>
+                  <span class="text-orange-700 dark:text-orange-300">
+                    Rust alternative: {primaryLookup.name}
+                  </span>
+                </p>
+                <p class="mt-0.5 text-xs text-zinc-600 dark:text-zinc-300">
+                  {primaryLookup.rustNote}
+                  {#if originalLookupMatches.length > 1}
+                    <span class="ml-1 font-medium">
+                      (+{originalLookupMatches.length - 1} more matching program)
+                    </span>
+                  {/if}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onclick={() => (selectedApp = primaryLookup)}
+                class="inline-flex min-h-9 items-center gap-1 rounded-xl border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              >
+                <Icon name="info" class="text-[16px]" />
+                <span>Details</span>
+              </button>
+              <a
+                href={primaryLookup.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-9 items-center gap-1 rounded-xl bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-orange-500 dark:text-zinc-950 dark:hover:bg-orange-400"
+              >
+                <span>Repo</span>
+                <Icon name="open_in_new" class="text-[15px]" />
+              </a>
+            </div>
+          </div>
+        {:else if results.length === 0}
+          <div
+            class="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-3.5 text-xs text-zinc-600 sm:text-sm dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-300"
+          >
+            <Icon name="search_off" class="shrink-0 text-[20px] text-zinc-400" />
+            <span>
+              No Rust version or app matching <strong>"{searchQuery.trim()}"</strong> was found in
+              <code class="font-mono">apps.json</code>.
+            </span>
+          </div>
+        {/if}
+      {/if}
     </section>
 
-    <!-- Category, OS Filters & Sort Bar -->
-    <section class="mt-5 flex flex-col gap-3">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-          <Icon name="filter_list" class="shrink-0 text-[18px] text-zinc-400" />
-          {#each CATEGORIES as category}
-            <button
-              type="button"
-              onclick={() => (selectedCategory = category)}
-              class="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition {selectedCategory === category
-                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-orange-500 dark:bg-orange-500 dark:text-zinc-950'
-                : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:bg-zinc-800'}"
-            >
-              {category}
-            </button>
-          {/each}
-        </div>
-
-        <div class="flex items-center justify-between gap-3 sm:justify-end">
-          <span class="text-xs text-zinc-500 dark:text-zinc-400">
-            Showing <strong class="text-zinc-900 dark:text-zinc-100">{results.length}</strong> of {APPS.length}
-          </span>
-
-          <div class="flex items-center gap-1.5">
-            <Icon name="sort" class="text-[18px] text-zinc-400" />
-            <select
-              bind:value={sortMode}
-              aria-label="Sort apps"
-              class="min-h-9 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-orange-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
-            >
-              <option value="recent">Sort: Recently Added</option>
-              <option value="name">Sort: App Name (A–Z)</option>
-              <option value="original">Sort: Original Program (A–Z)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- OS Filter Rail -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-        <Icon name="devices" class="shrink-0 text-[18px] text-zinc-400" />
+    <!-- OS Chips & Sort Bar -->
+    <section class="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <!-- OS Filter Chips -->
+      <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+        <Icon name="devices" class="mr-0.5 shrink-0 text-[18px] text-zinc-400" />
         {#each PLATFORMS as platform}
           <button
             type="button"
             onclick={() => (selectedPlatform = platform)}
-            class="shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition {selectedPlatform === platform
+            class="inline-flex h-8 shrink-0 items-center rounded-full border px-3 text-xs font-medium transition {selectedPlatform === platform
               ? 'border-orange-500/60 bg-orange-500/15 text-orange-700 dark:text-orange-300'
               : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:bg-zinc-800'}"
           >
@@ -435,12 +394,31 @@
           <button
             type="button"
             onclick={resetFilters}
-            class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            class="ml-auto inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-zinc-300 px-3 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 lg:ml-1 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             <Icon name="restart_alt" class="text-[15px]" />
             <span>Reset</span>
           </button>
         {/if}
+      </div>
+
+      <div class="flex shrink-0 items-center justify-between gap-3 lg:justify-end">
+        <span class="text-xs text-zinc-500 dark:text-zinc-400">
+          Showing <strong class="text-zinc-900 dark:text-zinc-100">{results.length}</strong> of {APPS.length}
+        </span>
+
+        <div class="flex items-center gap-1.5">
+          <Icon name="sort" class="text-[18px] text-zinc-400" />
+          <select
+            bind:value={sortMode}
+            aria-label="Sort apps"
+            class="min-h-9 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-medium text-zinc-700 focus:border-orange-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+          >
+            <option value="recent">Sort: Recently Added</option>
+            <option value="name">Sort: App Name (A–Z)</option>
+            <option value="original">Sort: Original Program (A–Z)</option>
+          </select>
+        </div>
       </div>
     </section>
 

@@ -42,6 +42,181 @@
   }
 }
 
+/* Modern customizable <select> category dropdown (gracefully degrades to native select) */
+.category-option-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.category-option-icon::before {
+  content: attr(data-icon);
+}
+
+@supports (appearance: base-select) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  select.category-select,
+  select.category-select::picker(select) {
+    appearance: base-select;
+  }
+
+  select.category-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    border: 0;
+    border-radius: 0 15px 15px 0;
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  select.category-select::picker-icon {
+    flex-shrink: 0;
+    color: light-dark(#71717a, #a1a1aa);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  select.category-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  select.category-select .category-select-trigger {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+  }
+
+  select.category-select selectedcontent.category-selected-content {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  select.category-select selectedcontent.category-selected-content .category-option-icon {
+    color: light-dark(#ea580c, #fb923c);
+    flex-shrink: 0;
+  }
+
+  select.category-select selectedcontent.category-selected-content .category-option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  select.category-select selectedcontent.category-selected-content .category-option-count {
+    display: none;
+  }
+
+  select.category-select::picker(select) {
+    margin-top: 0.375rem;
+    padding: 0.375rem;
+    min-width: max(anchor-size(width), 17rem);
+    max-width: calc(100vw - 2rem);
+    border-radius: 1rem;
+    border: 1px solid light-dark(#e4e4e7, #27272a);
+    background-color: light-dark(#ffffff, #18181b);
+    color: light-dark(#18181b, #f4f4f5);
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.35);
+    opacity: 0;
+    height: 0;
+    transition:
+      display,
+      overlay,
+      opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-behavior: allow-discrete;
+  }
+
+  select.category-select:open::picker(select) {
+    opacity: 1;
+    height: auto;
+  }
+
+  @starting-style {
+    select.category-select:open::picker(select) {
+      opacity: 0;
+      height: 0;
+    }
+  }
+
+  select.category-select option.category-option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+
+  select.category-select option.category-option:hover,
+  select.category-select option.category-option:focus-visible {
+    background-color: light-dark(#f4f4f5, #27272a);
+    outline: none;
+  }
+
+  select.category-select option.category-option:checked {
+    background-color: light-dark(rgb(249 115 22 / 0.12), rgb(249 115 22 / 0.18));
+    color: light-dark(#c2410c, #fdba74);
+    font-weight: 700;
+  }
+
+  select.category-select option.category-option .category-option-icon {
+    flex-shrink: 0;
+    color: light-dark(#71717a, #a1a1aa);
+  }
+
+  select.category-select option.category-option:checked .category-option-icon {
+    color: light-dark(#ea580c, #fb923c);
+  }
+
+  select.category-select option.category-option .category-option-label {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+
+  select.category-select option.category-option .category-option-count {
+    margin-left: auto;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.45rem;
+    background-color: light-dark(#f4f4f5, #27272a);
+    color: light-dark(#52525b, #a1a1aa);
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  select.category-select option.category-option:checked .category-option-count {
+    background-color: light-dark(rgb(249 115 22 / 0.18), rgb(249 115 22 / 0.25));
+    color: light-dark(#c2410c, #fdba74);
+  }
+
+  select.category-select option.category-option::checkmark {
+    order: 1;
+    color: light-dark(#ea580c, #fb923c);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    select.category-select::picker(select),
+    select.category-select::picker-icon {
+      transition: none !important;
+    }
+  }
+}
+
 dialog:modal {
   overscroll-behavior: contain;
 }

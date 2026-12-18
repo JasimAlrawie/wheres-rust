@@ -3,10 +3,55 @@ import type { AppEntry, SearchResult, SortMode } from './types';
 
 export const APPS: AppEntry[] = (appsRaw as AppEntry[]).toReversed();
 
+const CATEGORY_ORDER = [
+  'Databases & Dev Tools',
+  'Office & Productivity',
+  'CAD & 3D',
+  'Video & Media',
+  'Photo & Design',
+  'System & Desktop',
+  'Editors & IDEs',
+];
+
+const CATEGORY_ICONS: Record<string, string> = {
+  All: 'apps',
+  'Databases & Dev Tools': 'database',
+  'Office & Productivity': 'work',
+  'CAD & 3D': 'view_in_ar',
+  'Video & Media': 'movie',
+  'Photo & Design': 'palette',
+  'System & Desktop': 'desktop_windows',
+  'Editors & IDEs': 'code',
+};
+
 export const CATEGORIES: string[] = [
   'All',
-  ...Array.from(new Set(APPS.map((app) => app.category))),
+  ...Array.from(new Set(APPS.map((app) => app.category))).sort((a, b) => {
+    const ia = CATEGORY_ORDER.indexOf(a);
+    const ib = CATEGORY_ORDER.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  }),
 ];
+
+export interface CategoryOption {
+  value: string;
+  label: string;
+  icon: string;
+  count: number;
+}
+
+export const CATEGORY_OPTIONS: CategoryOption[] = CATEGORIES.map((category) => ({
+  value: category,
+  label: category === 'All' ? 'All Categories' : category,
+  icon: CATEGORY_ICONS[category] ?? 'category',
+  count:
+    category === 'All'
+      ? APPS.length
+      : APPS.filter((app) => app.category === category).length,
+}));
 
 const PLATFORM_ORDER = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Web'];
 
