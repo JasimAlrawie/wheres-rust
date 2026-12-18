@@ -11,6 +11,11 @@
   } from './lib/search';
   import type { AppEntry, SortMode } from './lib/types';
 
+  interface BeforeInstallPromptEvent extends Event {
+    prompt(): Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  }
+
   let searchQuery = $state('');
   let selectedCategory = $state('All');
   let selectedPlatform = $state('All');
@@ -18,6 +23,8 @@
   let selectedApp = $state<AppEntry | null>(null);
   let storedScheme = $state<'light' | 'dark' | null>(null);
   let systemDark = $state(true);
+  let isOffline = $state(false);
+  let installPrompt = $state<BeforeInstallPromptEvent | null>(null);
   let searchInputEl: HTMLInputElement | undefined = $state();
 
   const darkMode = $derived(storedScheme ? storedScheme === 'dark' : systemDark);
@@ -88,6 +95,45 @@
     applyColorScheme(storedScheme, darkMode);
   });
 
+  async function installApp() {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const { outcome } = await installPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installPrompt = null;
+    }
+  }
+
+  $effect(() => {
+    isOffline = !navigator.onLine;
+
+    const handleOnline = () => {
+      isOffline = false;
+    };
+    const handleOffline = () => {
+      isOffline = true;
+    };
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      installPrompt = event as BeforeInstallPromptEvent;
+    };
+    const handleAppInstalled = () => {
+      installPrompt = null;
+    };
+
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  });
+
   const results = $derived(
     searchAndFilterApps({
       query: searchQuery,
@@ -143,13 +189,13 @@
       <div class="flex items-center gap-3">
         <img
           src={`${import.meta.env.BASE_URL}favicon.svg`}
-          alt="Where's Rust? logo"
+          alt="Where's Rust logo"
           class="h-10 w-10 shrink-0 rounded-xl shadow-sm"
         />
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-zinc-900 sm:text-lg dark:text-zinc-50">
-              Where's Rust?
+              Where's Rust
             </h1>
             <span
               class="rounded-full border border-orange-500/30 bg-orange-500/10 px-2 py-0.5 text-[11px] font-semibold text-orange-600 dark:text-orange-400"
@@ -164,12 +210,25 @@
       </div>
 
       <div class="flex shrink-0 items-center gap-2">
+        {#if installPrompt}
+          <button
+            type="button"
+            onclick={installApp}
+            class="inline-flex h-10 items-center gap-1.5 rounded-xl bg-zinc-900 px-3 text-xs font-semibold text-white transition hover:bg-zinc-800 dark:bg-orange-500 dark:text-zinc-950 dark:hover:bg-orange-400"
+            aria-label="Install Where's Rust app"
+            title="Install app"
+          >
+            <Icon name="install_desktop" class="text-[18px]" />
+            <span class="hidden sm:inline">Install</span>
+          </button>
+        {/if}
+
         <a
           href="https://github.com/JasimAlrawie/wheres-rust"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex h-10 items-center gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-semibold text-zinc-700 transition hover:border-orange-500/40 hover:bg-orange-500/10 hover:text-orange-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-orange-500/40 dark:hover:bg-orange-500/10 dark:hover:text-orange-300"
-          aria-label="Star Where's Rust? on GitHub"
+          aria-label="Star Where's Rust on GitHub"
           title="Star on GitHub"
         >
           <Icon name="star" filled class="text-[18px] text-amber-500" />
@@ -191,6 +250,22 @@
   </header>
 
   <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
+    {#if isOffline}
+      <div
+        role="status"
+        aria-live="polite"
+        class="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-amber-500/35 bg-amber-500/12 px-4 py-3 text-xs text-amber-900 sm:text-sm dark:text-amber-100"
+      >
+        <div class="flex items-center gap-2.5">
+          <Icon name="wifi_off" class="shrink-0 text-[20px] text-amber-600 dark:text-amber-400" />
+          <span class="font-semibold">You are offline right now</span>
+        </div>
+        <span class="hidden text-xs opacity-80 sm:inline">
+          Cached app directory available
+        </span>
+      </div>
+    {/if}
+
     <!-- Hero Search & Original Program Lookup -->
     <section
       class="rounded-3xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-6 dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-none"

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ea580c" />
     <script>
       try {
         var stored = localStorage.getItem('color-scheme');
@@ -17,12 +18,14 @@
       } catch {}
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Where's Rust? — Open-source app & links gallery to discover Rust alternatives to classic software."
+      content="Where's Rust — Open-source app & links gallery to discover Rust alternatives to classic software."
     />
-    <title>Where's Rust? — Open Source Apps & Rust Alternatives Gallery</title>
+    <title>Where's Rust</title>
   </head>
   <body class="antialiased selection:bg-orange-500/25">
     <div id="app"></div>

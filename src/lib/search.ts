@@ -1,7 +1,7 @@
 import appsRaw from '../data/apps.json';
 import type { AppEntry, SearchResult, SortMode } from './types';
 
-export const APPS: AppEntry[] = [...(appsRaw as AppEntry[])].reverse();
+export const APPS: AppEntry[] = (appsRaw as AppEntry[]).toReversed();
 
 export const CATEGORIES: string[] = [
   'All',
