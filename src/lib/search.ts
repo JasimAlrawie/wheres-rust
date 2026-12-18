@@ -11,6 +11,8 @@ const CATEGORY_ORDER = [
   'Photo & Design',
   'System & Desktop',
   'Editors & IDEs',
+  'Communication',
+  'Games & Engines',
 ];
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -22,6 +24,8 @@ const CATEGORY_ICONS: Record<string, string> = {
   'Photo & Design': 'palette',
   'System & Desktop': 'desktop_windows',
   'Editors & IDEs': 'code',
+  Communication: 'chat',
+  'Games & Engines': 'sports_esports',
 };
 
 export const CATEGORIES: string[] = [

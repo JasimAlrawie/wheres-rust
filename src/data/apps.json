@@ -449,5 +449,50 @@
       "Drives Chromium directly over CDP with no driver subprocess and lower memory overhead",
       "Includes rustwright-cli and MCP server integration for automated workflows"
     ]
+  },
+  {
+    "id": "zapfast",
+    "name": "ZapFast",
+    "repoUrl": "https://github.com/crmne/zapfast",
+    "homepageUrl": "https://zapfast.rocks",
+    "description": "Fast, native desktop WhatsApp client built in Rust and egui with no browser or Electron engine, featuring sub-second launches, encrypted local chat archives, inline media playback, and 1-to-1 calls.",
+    "originalProgram": "WhatsApp Desktop",
+    "originalAliases": ["whatsapp", "whatsapp desktop", "whatsapp web", "meta whatsapp"],
+    "originalLanguage": "Proprietary (Electron / WebView2)",
+    "rustNote": "Unofficial native WhatsApp companion client written in Rust with egui, fastframe, and whatsapp-rust instead of a browser wrapper.",
+    "category": "Communication",
+    "tags": ["whatsapp", "messaging", "egui", "native-gui"],
+    "license": "MIT",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "installCommand": "curl -fsSL https://zapfast.rocks/install | sh",
+    "icon": "https://github.com/crmne/zapfast/raw/main/docs/assets/images/logo.svg",
+    "fallbackIcon": "chat",
+    "highlights": [
+      "Native Rust + egui interface with no Chromium or Electron runtime (~200 MB idle RAM)",
+      "Companion-device pairing via QR code or phone number with encrypted SQLCipher local archive",
+      "Supports voice messages, inline media, stickers, reactions, multi-account, shortcuts, and 1-to-1 calls"
+    ]
+  },
+  {
+    "id": "horizon",
+    "name": "Horizon",
+    "repoUrl": "https://github.com/horizon-rust/horizon",
+    "homepageUrl": "https://playhorizon.dev",
+    "description": "Open-source rewrite of Minecraft: Java Edition (26.3) in Rust, featuring vanilla mechanics parity via differential testing, extended render distances, shaders, and native performance without the JVM.",
+    "originalProgram": "Minecraft: Java Edition",
+    "originalAliases": ["minecraft", "minecraft java", "minecraft 26.3", "mojang minecraft"],
+    "originalLanguage": "Java",
+    "rustNote": "Clean-room Rust rewrite of Minecraft 26.3 replacing the Java runtime (requires a legal Minecraft Java Edition copy for game assets).",
+    "category": "Games & Engines",
+    "tags": ["minecraft", "game", "voxel", "pure-rust"],
+    "license": "LGPL-3.0+",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "icon": "https://raw.githubusercontent.com/horizon-rust/horizon/main/docs/media/brand/icon.svg",
+    "fallbackIcon": "sports_esports",
+    "highlights": [
+      "Targets vanilla Minecraft 26.3 parity through differential testing of physics, worldgen, mobs, and redstone",
+      "Supports existing Java saves, vanilla multiplayer, resource packs, shaders, and up to 1024-chunk render distance",
+      "Includes built-in minimap, zoom, controller support, and dynamic lights without JVM overhead"
+    ]
   }
 ]
