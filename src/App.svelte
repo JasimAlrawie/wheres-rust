@@ -10,6 +10,7 @@
     matchesOriginalProgram,
     searchAndFilterApps,
   } from './lib/search';
+  import { fetchMissingStars, getInitialStars, parseGithubRepo } from './lib/stars';
   import type { AppEntry, SortMode } from './lib/types';
 
   interface BeforeInstallPromptEvent extends Event {
@@ -26,7 +27,15 @@
   let systemDark = $state(true);
   let isOffline = $state(false);
   let installPrompt = $state<BeforeInstallPromptEvent | null>(null);
+  let repoStars = $state<Record<string, number>>({});
   let searchInputEl: HTMLInputElement | undefined = $state();
+
+  function getAppStars(repoUrl: string): number | null {
+    const slug = parseGithubRepo(repoUrl);
+    if (!slug) return null;
+    const value = repoStars[slug];
+    return typeof value === 'number' ? value : null;
+  }
 
   const darkMode = $derived(storedScheme ? storedScheme === 'dark' : systemDark);
 
@@ -132,6 +141,24 @@
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  });
+
+  $effect(() => {
+    const repoUrls = APPS.map((app) => app.repoUrl);
+    repoStars = getInitialStars(repoUrls);
+
+    const controller = new AbortController();
+    fetchMissingStars(
+      repoUrls,
+      (slug, count) => {
+        repoStars = { ...repoStars, [slug]: count };
+      },
+      controller.signal,
+    );
+
+    return () => {
+      controller.abort();
     };
   });
 
@@ -430,6 +457,7 @@
         {#each results as { entry, matchedOriginal } (entry.id)}
           <AppCard
             app={entry}
+            stars={getAppStars(entry.repoUrl)}
             {matchedOriginal}
             onSelect={(app) => (selectedApp = app)}
           />

@@ -1,15 +1,17 @@
 <script lang="ts">
+  import { formatStarCount } from '../stars';
   import type { AppEntry } from '../types';
   import AppIcon from './AppIcon.svelte';
   import Icon from './Icon.svelte';
 
   interface Props {
     app: AppEntry;
+    stars?: number | null;
     matchedOriginal?: boolean;
     onSelect: (app: AppEntry) => void;
   }
 
-  let { app, matchedOriginal = false, onSelect }: Props = $props();
+  let { app, stars = null, matchedOriginal = false, onSelect }: Props = $props();
 </script>
 
 <article
@@ -43,13 +45,26 @@
         </div>
       </div>
 
-      <span
-        class="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-300"
-        title="Open Source License"
-      >
-        <Icon name="gavel" class="text-[13px]" />
-        <span>{app.license}</span>
-      </span>
+      <div class="flex shrink-0 flex-col items-end gap-1.5">
+        <span
+          class="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-800/70 dark:text-zinc-300"
+          title="Open Source License"
+        >
+          <Icon name="gavel" class="text-[13px]" />
+          <span>{app.license}</span>
+        </span>
+
+        {#if stars !== null}
+          <span
+            class="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-amber-700 dark:text-amber-300"
+            title="{stars.toLocaleString()} GitHub stars"
+            aria-label="{stars.toLocaleString()} GitHub stars"
+          >
+            <Icon name="star" filled class="text-[13px] text-amber-500" />
+            <span>{formatStarCount(stars)}</span>
+          </span>
+        {/if}
+      </div>
     </div>
 
     <!-- Original Program Mapping Strip -->
