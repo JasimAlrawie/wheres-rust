@@ -5,13 +5,29 @@
 
   interface Props {
     app: AppEntry | null;
+    isFavorite?: boolean;
     onClose: () => void;
+    onToggleFavorite?: (id: string) => void;
   }
 
-  let { app, onClose }: Props = $props();
+  let { app, isFavorite = false, onClose, onToggleFavorite }: Props = $props();
   let dialogEl: HTMLDialogElement | undefined = $state();
   let copied = $state(false);
+  let favPop = $state(false);
   let pressedOutside = false;
+
+  function handleFavoriteClick() {
+    if (!app || !onToggleFavorite) return;
+    if (!isFavorite) {
+      favPop = false;
+      requestAnimationFrame(() => {
+        favPop = true;
+      });
+    } else {
+      favPop = false;
+    }
+    onToggleFavorite(app.id);
+  }
 
   $effect(() => {
     const dialog = dialogEl;
@@ -114,15 +130,36 @@
         </div>
       </div>
 
-      <form method="dialog">
-        <button
-          type="submit"
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-          aria-label="Close"
-        >
-          <Icon name="close" class="text-[20px]" />
-        </button>
-      </form>
+      <div class="flex shrink-0 items-center gap-2">
+        {#if onToggleFavorite}
+          <button
+            type="button"
+            data-pop={favPop ? 'true' : undefined}
+            onclick={handleFavoriteClick}
+            onanimationend={(e) => {
+              if (e.animationName === 'fav-heart-pop') favPop = false;
+            }}
+            aria-pressed={isFavorite}
+            aria-label={isFavorite ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`}
+            title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+            class="fav-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition active:scale-[0.95] {isFavorite
+              ? 'border-rose-500/40 bg-rose-500/12 text-rose-600 hover:bg-rose-500/20 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-400'
+              : 'border-zinc-200 text-zinc-500 hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-500 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/15 dark:hover:text-rose-400'}"
+          >
+            <Icon name="favorite" filled={isFavorite} class="fav-icon text-[20px]" />
+          </button>
+        {/if}
+
+        <form method="dialog">
+          <button
+            type="submit"
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-zinc-200 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            aria-label="Close"
+          >
+            <Icon name="close" class="text-[20px]" />
+          </button>
+        </form>
+      </div>
     </div>
 
     <!-- Original Program Comparison Box -->

@@ -18,7 +18,7 @@ export interface AppEntry {
   highlights: string[];
 }
 
-export type SortMode = 'recent' | 'name' | 'original';
+export type SortMode = 'recent' | 'name' | 'original' | 'stars';
 
 export interface SearchResult {
   entry: AppEntry;

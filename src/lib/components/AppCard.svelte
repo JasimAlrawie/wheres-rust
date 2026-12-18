@@ -7,11 +7,35 @@
   interface Props {
     app: AppEntry;
     stars?: number | null;
+    isFavorite?: boolean;
     matchedOriginal?: boolean;
     onSelect: (app: AppEntry) => void;
+    onToggleFavorite?: (id: string) => void;
   }
 
-  let { app, stars = null, matchedOriginal = false, onSelect }: Props = $props();
+  let {
+    app,
+    stars = null,
+    isFavorite = false,
+    matchedOriginal = false,
+    onSelect,
+    onToggleFavorite,
+  }: Props = $props();
+
+  let favPop = $state(false);
+
+  function handleFavoriteClick() {
+    if (!onToggleFavorite) return;
+    if (!isFavorite) {
+      favPop = false;
+      requestAnimationFrame(() => {
+        favPop = true;
+      });
+    } else {
+      favPop = false;
+    }
+    onToggleFavorite(app.id);
+  }
 </script>
 
 <article
@@ -132,5 +156,24 @@
       <Icon name="info" class="text-[16px]" />
       <span>Details</span>
     </button>
+
+    {#if onToggleFavorite}
+      <button
+        type="button"
+        data-pop={favPop ? 'true' : undefined}
+        onclick={handleFavoriteClick}
+        onanimationend={(e) => {
+          if (e.animationName === 'fav-heart-pop') favPop = false;
+        }}
+        aria-pressed={isFavorite}
+        aria-label={isFavorite ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`}
+        title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+        class="fav-btn inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition active:scale-[0.95] {isFavorite
+          ? 'border-rose-500/40 bg-rose-500/12 text-rose-600 hover:bg-rose-500/20 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-400'
+          : 'border-zinc-200 bg-zinc-50 text-zinc-500 hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-500 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-400 dark:hover:border-rose-500/30 dark:hover:bg-rose-500/15 dark:hover:text-rose-400'}"
+      >
+        <Icon name="favorite" filled={isFavorite} class="fav-icon text-[18px]" />
+      </button>
+    {/if}
   </div>
 </article>

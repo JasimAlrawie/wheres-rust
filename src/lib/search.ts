@@ -1,4 +1,5 @@
 import appsRaw from '../data/apps.json';
+import { parseGithubRepo } from './stars';
 import type { AppEntry, SearchResult, SortMode } from './types';
 
 export const APPS: AppEntry[] = (appsRaw as AppEntry[]).toReversed();
@@ -94,6 +95,7 @@ export function searchAndFilterApps(options: {
   category: string;
   platform: string;
   sortMode: SortMode;
+  stars?: Record<string, number>;
 }): SearchResult[] {
   const q = normalize(options.query);
 
@@ -170,6 +172,17 @@ export function searchAndFilterApps(options: {
     }
 
     switch (options.sortMode) {
+      case 'stars': {
+        const starMap = options.stars ?? {};
+        const slugA = parseGithubRepo(a.entry.repoUrl);
+        const slugB = parseGithubRepo(b.entry.repoUrl);
+        const countA = slugA && typeof starMap[slugA] === 'number' ? starMap[slugA] : -1;
+        const countB = slugB && typeof starMap[slugB] === 'number' ? starMap[slugB] : -1;
+        if (countB !== countA) {
+          return countB - countA;
+        }
+        return a.entry.name.localeCompare(b.entry.name);
+      }
       case 'name':
         return a.entry.name.localeCompare(b.entry.name);
       case 'original':

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { parseGithubRepo } from '../stars';
   import Icon from './Icon.svelte';
 
   interface Props {
@@ -19,36 +20,11 @@
     iconClass = 'text-[22px]',
   }: Props = $props();
 
-  const RESERVED_GITHUB_PATHS = new Set([
-    'apps',
-    'explore',
-    'features',
-    'marketplace',
-    'orgs',
-    'settings',
-    'sponsors',
-    'topics',
-  ]);
-
   function getGithubAvatarUrl(url: string): string | null {
-    const trimmed = url.trim();
-    if (!trimmed) return null;
-
-    try {
-      const parsed = new URL(trimmed);
-      if (parsed.hostname !== 'github.com' && parsed.hostname !== 'www.github.com') {
-        return null;
-      }
-
-      const [owner] = parsed.pathname.split('/').filter(Boolean);
-      if (!owner || RESERVED_GITHUB_PATHS.has(owner.toLowerCase())) {
-        return null;
-      }
-
-      return `https://github.com/${encodeURIComponent(owner)}.png?size=128`;
-    } catch {
-      return null;
-    }
+    const slug = parseGithubRepo(url);
+    if (!slug) return null;
+    const owner = slug.split('/')[0];
+    return owner ? `https://github.com/${encodeURIComponent(owner)}.png?size=128` : null;
   }
 
   function isImageSource(value: string): boolean {
@@ -81,8 +57,8 @@
 
   $effect(() => {
     // Reset candidate index whenever icon or repoUrl changes
-    trimmedIcon;
-    repoUrl;
+    void trimmedIcon;
+    void repoUrl;
     candidateIndex = 0;
   });
 
