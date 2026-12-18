@@ -599,5 +599,51 @@
       "Rust-powered GPU compositor core with effects, masks, and WebAssembly bindings",
       "Multi-platform architecture spanning web, desktop, and mobile"
     ]
+  },
+  {
+    "id": "figcraft",
+    "name": "FigCraft",
+    "repoUrl": "https://github.com/storytold/figcraft",
+    "homepageUrl": "https://getartcraft.com/apps/figcraft",
+    "description": "Open-source, clean-room interface design and prototyping tool written in pure Rust with auto layout, components and variants, vector networks, variables, live collaboration, and MCP control.",
+    "originalProgram": "Figma",
+    "originalAliases": ["figma", "figjam", "sketch", "penpot", "adobe xd", "ui design", "prototyping"],
+    "originalLanguage": "TypeScript / C++ (WebAssembly)",
+    "rustNote": "Clean-room pure Rust reimplementation of collaborative interface design workflows in the ArtCraft suite with native desktop and WebAssembly builds (alpha).",
+    "category": "Photo & Design",
+    "tags": ["ui-design", "prototyping", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo run --release -p figcraft",
+    "icon": "https://github.com/storytold/figcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.figcraft.png",
+    "fallbackIcon": "design_services",
+    "highlights": [
+      "Frames, auto layout (wrap and grid), components, variants, vector networks, styles, and variable modes",
+      "Prototyping with transitions and conditionals, Developer Mode codegen/redlines, and preview live collaboration",
+      "Offline .figcraft files with best-effort .fig import, WASM plugins, CLI, and a 400+ command MCP server"
+    ]
+  },
+  {
+    "id": "soundcraft",
+    "name": "SoundCraft",
+    "repoUrl": "https://github.com/storytold/soundcraft",
+    "homepageUrl": "https://getartcraft.com/apps/soundcraft",
+    "description": "Open-source, clean-room digital audio workstation (DAW) written in pure Rust with multitrack Edit and Mix windows, MIDI, automation, built-in and CLAP/VST3/AU plugins, surround mixing, and MCP control.",
+    "originalProgram": "Avid Pro Tools",
+    "originalAliases": ["pro tools", "avid pro tools", "daw", "adobe audition", "logic pro", "reaper", "ableton", "cubase"],
+    "originalLanguage": "C++",
+    "rustNote": "Clean-room pure Rust digital audio workstation in the ArtCraft suite with native desktop and WebAssembly builds (pre-alpha).",
+    "category": "Video & Media",
+    "tags": ["daw", "audio-editor", "midi", "pure-rust", "mcp", "wasm"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo run --release -p soundcraft -- --demo",
+    "icon": "https://github.com/storytold/soundcraft/raw/main/assets/app-icon/hicolor/256x256/apps/ai.storyteller.soundcraft.png",
+    "fallbackIcon": "graphic_eq",
+    "highlights": [
+      "Edit and Mix windows with Shuffle/Slip/Spot/Grid modes, playlists, fades, automation, and 10 inserts/sends per track",
+      "Built-in DSP effects and synths plus CLAP, VST3, and Audio Units support, MIDI piano roll, and score editor",
+      "Surround/immersive formats up to 9.1.6 and Ambisonics, picture track sync, CLI, and MCP automation"
+    ]
   }
 ]
