@@ -494,5 +494,110 @@
       "Supports existing Java saves, vanilla multiplayer, resource packs, shaders, and up to 1024-chunk render distance",
       "Includes built-in minimap, zoom, controller support, and dynamic lights without JVM overhead"
     ]
+  },
+  {
+    "id": "soulshale",
+    "name": "Soulshale",
+    "repoUrl": "https://github.com/hthoene/soulshale",
+    "homepageUrl": "https://soulshale.org",
+    "description": "Fast, multithreaded, low-RAM Minecraft: Java Edition server written in Rust that aims to play identically to vanilla.",
+    "originalProgram": "Minecraft Server (Java)",
+    "originalAliases": ["minecraft server", "vanilla server", "paper", "spigot", "bukkit"],
+    "originalLanguage": "Java",
+    "rustNote": "Multithreaded Rust rewrite of the Minecraft: Java Edition server replacing the JVM with low memory usage and vanilla parity goals.",
+    "category": "Games & Engines",
+    "tags": ["minecraft", "server", "multithreaded", "pure-rust"],
+    "license": "Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "icon": "https://github.com/hthoene/soulshale/raw/main/docs/assets/logo.svg",
+    "fallbackIcon": "dns",
+    "highlights": [
+      "Aims for exact vanilla Minecraft: Java Edition gameplay parity in native Rust",
+      "Multithreaded architecture engineered for low RAM usage and fast tick performance",
+      "Supports optional Bukkit/Paper plugin extension layers"
+    ]
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "repoUrl": "https://github.com/Pumpkin-MC/Pumpkin",
+    "homepageUrl": "https://pumpkinmc.org",
+    "description": "Fast, efficient, multithreaded Minecraft server written entirely in Rust, built to empower everyone to host scalable servers with low overhead.",
+    "originalProgram": "Minecraft Server (Java)",
+    "originalAliases": ["minecraft server", "paper", "spigot", "vanilla server", "minecraft"],
+    "originalLanguage": "Java",
+    "rustNote": "From-scratch Rust Minecraft server implementation focused on high efficiency, multithreading, and a modern plugin API.",
+    "category": "Games & Engines",
+    "tags": ["minecraft", "server", "multithreaded", "plugins"],
+    "license": "GPL-3.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "fallbackIcon": "dns",
+    "highlights": [
+      "Written entirely in Rust without JVM overhead for fast, memory-efficient hosting",
+      "Multithreaded server architecture designed for high player counts and efficiency",
+      "Includes a dual-licensed (MIT / Apache-2.0) plugin API for extending server behavior"
+    ]
+  },
+  {
+    "id": "gallery-windows",
+    "name": "Gallery for Windows",
+    "repoUrl": "https://github.com/gadgetcue/Gallery-Windows",
+    "homepageUrl": "https://gadgetcue.in/",
+    "description": "Fast, tiny (~1 MB), native photo gallery and viewer for Windows written in Rust, featuring light and 12 dark themes, a built-in editor, albums, and safe delete.",
+    "originalProgram": "Microsoft Photos",
+    "originalAliases": ["microsoft photos", "windows photos", "photo viewer", "windows photo viewer", "image viewer"],
+    "originalLanguage": "C# / C++ (WinUI / UWP)",
+    "rustNote": "Tiny native Rust (~1 MB) replacement for the Windows Photos app with instant launch and zero bloat.",
+    "category": "Photo & Design",
+    "tags": ["windows", "photo-viewer", "gallery", "lightweight"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "fallbackIcon": "photo_library",
+    "highlights": [
+      "Ultra-compact ~1 MB native Rust binary for Windows",
+      "Includes light mode and 12 dark themes with built-in photo editing tools",
+      "Supports albums, safe delete, and fast offline browsing"
+    ]
+  },
+  {
+    "id": "obslite",
+    "name": "ObsLite",
+    "repoUrl": "https://github.com/25Dark25/ObsLite",
+    "description": "Lightweight screen recorder for Windows and Linux built in Rust with an OBS Studio–style interface: hardware H.264 to MP4, desktop audio and mic capture, replay buffer, and global hotkeys.",
+    "originalProgram": "OBS Studio",
+    "originalAliases": ["obs", "obs studio", "screen recorder", "shadowplay", "streamlabs"],
+    "originalLanguage": "C / C++",
+    "rustNote": "Unofficial lightweight Rust screen recorder inspired by OBS Studio (not affiliated with OBS Studio).",
+    "category": "Video & Media",
+    "tags": ["screen-recorder", "obs", "h264", "replay-buffer"],
+    "license": "MIT",
+    "platforms": ["Windows", "Linux"],
+    "fallbackIcon": "videocam",
+    "highlights": [
+      "Hardware-accelerated H.264 recording directly to MP4 with low overhead",
+      "Captures desktop audio and microphone with replay buffer and global hotkeys",
+      "Supports Windows (portable exe/MSI) and Linux (PipeWire/Wayland & X11 via Flatpak)"
+    ]
+  },
+  {
+    "id": "opencut",
+    "name": "OpenCut",
+    "repoUrl": "https://github.com/OpenCut-app/OpenCut",
+    "homepageUrl": "https://opencut.app",
+    "description": "Open-source CapCut alternative with a high-performance Rust GPU compositor core and a unified codebase targeting web, desktop, and mobile.",
+    "originalProgram": "CapCut",
+    "originalAliases": ["capcut", "clipchamp", "video editor", "imovie"],
+    "originalLanguage": "Proprietary (C++ / Cross-platform)",
+    "rustNote": "Powered by a Rust core for GPU compositing, effects, masks, and WASM/platform bindings alongside a TypeScript/web UI.",
+    "category": "Video & Media",
+    "tags": ["video-editor", "wasm", "open-source", "cross-platform"],
+    "license": "MIT",
+    "platforms": ["Web", "Linux", "macOS", "Windows"],
+    "fallbackIcon": "movie_edit",
+    "highlights": [
+      "Free, MIT-licensed open-source alternative to CapCut that can be self-hosted",
+      "Rust-powered GPU compositor core with effects, masks, and WebAssembly bindings",
+      "Multi-platform architecture spanning web, desktop, and mobile"
+    ]
   }
 ]
