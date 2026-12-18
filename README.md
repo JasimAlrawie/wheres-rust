@@ -1,81 +1,28 @@
 # Where's Rust?
 
-A fast, client-side open-source app gallery for discovering Rust-built applications and finding Rust alternatives to classic software.
+**Discover open-source Rust alternatives to the software you already use.**
 
-Powered by a single JSON dataset (`src/data/apps.json`), **Where's Rust?** lets you search by original program name, alias, app title, tag, or description, and inspect repository links, platforms, highlights, and build/run instructions across both smartphones and desktop screens.
+👉 **[Browse the directory at Where's Rust](https://jasimalrawie.github.io/wheres-rust/)**
 
-## Features
+Whether you're looking for a lighter native replacement for an Electron wrapper, a pure-Rust creative suite, or a faster developer tool, **Where's Rust** helps you search by the classic program you know and find its open-source Rust counterpart in seconds.
 
-- **Original Program Lookup**: Search by the program you already use (e.g., `CapCut`, `Photoshop`, `Premiere Pro`, `Lightroom`, `explorer.exe`) to immediately surface its Rust alternative.
-- **JSON-Driven Gallery**: All app entries live in [`src/data/apps.json`](src/data/apps.json) with zero backend or database required.
-- **Responsive Mobile & Desktop UI**: Mobile-first card grid (`1` column on phones, `2` on tablets, `3` on wide desktop screens), touch-friendly controls, and a responsive bottom-sheet / modal detail view.
-- **Flexible Icons**: Accepts either an image URL (with automatic fallback if the image fails to load) or a Material Symbols Rounded icon name.
-- **Dark & Light Themes**: Persisted theme toggle respecting system preferences, plus `/` keyboard shortcut to focus search on desktop.
-- **Offline-Ready Icons**: Bundles `material-symbols` locally via Vite—no external icon CDN required.
+---
 
-## Tech Stack
+## What You Can Do on the Website
 
-- **[Svelte 5](https://svelte.dev/)** (runes + TypeScript)
-- **[Bun](https://bun.sh/)** (package manager & script runner)
-- **[Vite](https://vite.dev/)** (dev server & static client build)
-- **[Tailwind CSS v4](https://tailwindcss.com/)** (`@tailwindcss/vite`)
-- **[Material Symbols](https://fonts.google.com/icons)** (`material-symbols` rounded font)
+- **Search by Original Program**: Type a familiar app name (such as `Photoshop`, `CapCut`, `WhatsApp`, `Minecraft`, `SQLite`, or `Playwright`) to immediately surface its Rust alternative.
+- **Filter by Category & OS**: Narrow results using the category dropdown (`Communication`, `Games & Engines`, `System & Desktop`, `Photo & Design`, `Video & Media`, `Office & Productivity`, `CAD & 3D`, `Databases & Dev Tools`, `Editors & IDEs`) and OS chips (`Windows`, `macOS`, `Linux`, `Android`, `iOS`, `Web`).
+- **Sort Your Way**: Switch between **Recently Added**, **App Name (A–Z)**, or **Original Program (A–Z)**.
+- **Inspect Details & Install Commands**: Click any app card to view highlights, supported platforms, license info, repository/homepage links, and copyable install commands.
+- **Installable & Offline-Ready (PWA)**: Install **Where's Rust** as an app on desktop or mobile for offline directory browsing, dark/light theme support, and the `/` keyboard shortcut to jump straight to search.
 
-## Getting Started
-
-### Prerequisites
-
-- [Bun](https://bun.sh/) installed (`bun --version`)
-
-### Installation & Development
-
-```bash
-# Install dependencies
-bun install
-
-# Start the development server
-bun run dev
-```
-
-### Type Checking & Production Build
-
-```bash
-# Run Svelte and TypeScript checks
-bun run check
-
-# Build the static client-side bundle into dist/
-bun run build
-
-# Preview the production build locally
-bun run preview
-```
-
-## Project Structure
-
-```text
-.
-├── index.html
-├── package.json
-├── vite.config.ts
-└── src/
-    ├── App.svelte                       # Main search, filters, grid, and theme toggle
-    ├── app.css                          # Tailwind CSS v4 & Material Symbols setup
-    ├── main.ts                          # App entry point
-    ├── data/
-    │   └── apps.json                    # App catalog data source
-    └── lib/
-        ├── types.ts                     # TypeScript interfaces (AppEntry, SortMode, etc.)
-        ├── search.ts                    # Search, original-program matching, and sorting
-        └── components/
-            ├── AppCard.svelte           # Gallery card component
-            ├── AppDetailModal.svelte    # Responsive details sheet / modal
-            ├── AppIcon.svelte           # Image URL + Material Symbol fallback icon
-            └── Icon.svelte              # Material Symbols wrapper
-```
+---
 
 ## Contributing by Adding Apps (`src/data/apps.json`)
 
-Contributions are welcome! Adding a new open-source Rust app only requires editing [`src/data/apps.json`](src/data/apps.json) and opening a pull request.
+Contributions are welcome! Adding a new open-source Rust app only requires appending an entry to [`src/data/apps.json`](src/data/apps.json) and opening a pull request.
+
+> **Tip:** Add new entries to the **end** of [`src/data/apps.json`](src/data/apps.json) — the site reverses the list so the newest entries appear first under **Sort: Recently Added**.
 
 ### 1. Entry Schema (`AppEntry`)
 
@@ -83,19 +30,19 @@ Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/t
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | `string` | Yes | Unique lowercase slug (e.g., `"photocraft"`). |
+| `id` | `string` | Yes | Unique lowercase slug (e.g., `"zapfast"`). |
 | `name` | `string` | Yes | Display name of the app. |
 | `repoUrl` | `string` | Yes | Direct URL to the open-source repository. |
 | `homepageUrl` | `string` | No | Optional project website or documentation URL. |
 | `description` | `string` | Yes | Clear, concise summary of what the app does. |
-| `originalProgram` | `string` | Yes | The classic/original program this app replaces or parallels (e.g., `"Adobe Photoshop"`). |
-| `originalAliases` | `string[]` | Yes | Lowercase search aliases and related tool names (e.g., `["photoshop", "psd", "gimp"]`). |
-| `originalLanguage` | `string` | Yes | Language/stack of the original program (e.g., `"C++"`). |
+| `originalProgram` | `string` | Yes | The classic/original program this app replaces or parallels (e.g., `"WhatsApp Desktop"`). |
+| `originalAliases` | `string[]` | Yes | Lowercase search aliases and related tool names (e.g., `["whatsapp", "whatsapp web"]`). |
+| `originalLanguage` | `string` | Yes | Language/stack of the original program (e.g., `"C++"`, `"Java"`, `"Proprietary (Electron / WebView2)"`). |
 | `rustNote` | `string` | Yes | Brief note explaining the Rust implementation or relationship to the original program. |
-| `category` | `string` | Yes | Category label (existing categories auto-populate the filter bar; e.g., `"Photo & Design"`, `"Video & Media"`, `"System & Desktop"`). |
-| `tags` | `string[]` | Yes | Short lowercase keywords for discovery and search (e.g., `["photo-editor", "pure-rust"]`). |
-| `license` | `string` | Yes | SPDX or short license identifier (e.g., `"Apache-2.0"`, `"MIT / Apache-2.0"`). |
-| `platforms` | `string[]` | Yes | Supported platforms (e.g., `["Linux", "macOS", "Windows", "Web"]`). |
+| `category` | `string` | Yes | Category label (`"Databases & Dev Tools"`, `"Office & Productivity"`, `"CAD & 3D"`, `"Video & Media"`, `"Photo & Design"`, `"System & Desktop"`, `"Editors & IDEs"`, `"Communication"`, `"Games & Engines"`). New categories auto-populate the filter dropdown and can be assigned an order and icon in [`src/lib/search.ts`](src/lib/search.ts). |
+| `tags` | `string[]` | Yes | Short lowercase keywords for discovery and search (e.g., `["pure-rust", "egui"]`). |
+| `license` | `string` | Yes | SPDX or short license identifier (e.g., `"MIT"`, `"Apache-2.0"`, `"MIT / Apache-2.0"`). |
+| `platforms` | `string[]` | Yes | Supported platforms (e.g., `["Linux", "macOS", "Windows", "Android", "iOS", "Web"]`). |
 | `installCommand` | `string` | No | Optional copyable CLI install or build command shown in the Details modal. |
 | `icon` | `string` | No | Image URL (`https://...`, `/icons/...`) **or** a [Material Symbols](https://fonts.google.com/icons) icon name (e.g., `"palette"`). |
 | `fallbackIcon` | `string` | No | Material Symbol name used if `icon` is an image URL that fails to load (defaults to `"deployed_code"`). |
@@ -127,7 +74,7 @@ Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/t
   "license": "MIT / Apache-2.0",
   "platforms": ["Linux", "macOS", "Windows"],
   "installCommand": "cargo install example-app",
-  "icon": "https://example.org/logo.png",
+  "icon": "https://example.org/logo.svg",
   "fallbackIcon": "deployed_code",
   "highlights": [
     "Key capability or performance advantage",
@@ -140,13 +87,15 @@ Each object in the `src/data/apps.json` array follows the [`AppEntry`](src/lib/t
 ### 4. Contribution Checklist
 
 1. Fork the repository and create a new branch.
-2. Add your entry to [`src/data/apps.json`](src/data/apps.json) with valid JSON syntax and an accurate `repoUrl` and `license`.
-3. Run checks and build locally to ensure there are no schema or TypeScript errors:
+2. Append your entry to the end of [`src/data/apps.json`](src/data/apps.json) with valid JSON syntax and an accurate `repoUrl` and `license`.
+3. If you introduced a new category, optionally add its display order and Material Symbol icon to [`src/lib/search.ts`](src/lib/search.ts).
+4. Verify locally with [Bun](https://bun.sh/) before opening your PR:
    ```bash
+   bun install
    bun run check
    bun run build
    ```
-4. Open a pull request describing the app you added.
+5. Open a pull request describing the app you added.
 
 ## License
 
