@@ -645,5 +645,47 @@
       "Built-in DSP effects and synths plus CLAP, VST3, and Audio Units support, MIDI piano roll, and score editor",
       "Surround/immersive formats up to 9.1.6 and Ambisonics, picture track sync, CLI, and MCP automation"
     ]
+  },
+  {
+    "id": "frame-rust",
+    "name": "Frame",
+    "repoUrl": "https://github.com/aliumutidiz/frame-rust",
+    "description": "Lightweight Windows 10/11 live wallpaper engine written in Rust supporting Wallpaper Engine scenes, Live2D (Cubism 3/4/5), video, web, and app wallpapers with low RAM/GPU usage.",
+    "originalProgram": "Wallpaper Engine",
+    "originalAliases": ["wallpaper engine", "lively wallpaper", "live wallpaper", "desktop wallpaper"],
+    "originalLanguage": "C++",
+    "rustNote": "Lightweight native Rust live wallpaper engine for Windows 10/11 with low RAM and GPU overhead.",
+    "category": "System & Desktop",
+    "tags": ["windows", "wallpaper", "live2d", "low-overhead"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Windows"],
+    "icon": "https://github.com/aliumutidiz/frame-rust/raw/main/crates/ui/assets/logo.png",
+    "fallbackIcon": "wallpaper",
+    "highlights": [
+      "Supports Wallpaper Engine scenes, Live2D (Cubism 3/4/5), video, web, and app wallpapers",
+      "Engineered in Rust for low RAM and GPU consumption on Windows 10/11",
+      "Dual-licensed under MIT or Apache-2.0"
+    ]
+  },
+  {
+    "id": "deskdive",
+    "name": "DeskDive",
+    "repoUrl": "https://github.com/lymvista/DeskDive",
+    "homepageUrl": "https://lymvista.github.io/DeskDive/",
+    "description": "Open-source ~10–14 MB Rust alternative to OpenAI Skydive for Linux, Windows, and macOS featuring sub-6 ms screen capture, DeepSeek / Gemini Live / Ollama / any model support, and stdio MCP.",
+    "originalProgram": "OpenAI Skydive",
+    "originalAliases": ["skydive", "openai skydive", "ai assistant", "screen ai", "mcp"],
+    "originalLanguage": "Proprietary",
+    "rustNote": "Compact ~10–14 MB cross-platform Rust alternative to OpenAI Skydive with pluggable AI models and stdio MCP.",
+    "category": "System & Desktop",
+    "tags": ["ai", "mcp", "screen-capture", "cross-platform"],
+    "license": "MIT / Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows"],
+    "fallbackIcon": "smart_toy",
+    "highlights": [
+      "Lightweight ~10–14 MB native Rust binary across Linux, Windows, and macOS",
+      "Fast <6 ms screen capture pipeline for real-time AI assistance",
+      "Works with DeepSeek, Gemini Live, Ollama, or any model plus stdio MCP integration"
+    ]
   }
 ]
