@@ -93,8 +93,8 @@
           aria-label={isFavorite ? `Remove ${app.name} from favorites` : `Add ${app.name} to favorites`}
           title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
           class="fav-btn inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition active:scale-[0.94] {isFavorite
-            ? 'bg-rose-500/12 text-rose-600 hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-400'
-            : 'text-zinc-400 hover:bg-zinc-100 hover:text-rose-500 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-rose-400'}"
+            ? 'text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300'
+            : 'text-zinc-400 hover:text-rose-500 dark:text-zinc-500 dark:hover:text-rose-400'}"
         >
           <Icon name="favorite" filled={isFavorite} class="fav-icon text-[18px]" />
         </button>
