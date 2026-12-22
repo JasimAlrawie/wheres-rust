@@ -687,5 +687,27 @@
       "Fast <6 ms screen capture pipeline for real-time AI assistance",
       "Works with DeepSeek, Gemini Live, Ollama, or any model plus stdio MCP integration"
     ]
+  },
+  {
+    "id": "madify",
+    "name": "Madify",
+    "repoUrl": "https://github.com/madriztra/Madify",
+    "homepageUrl": "https://getmadify.github.io",
+    "description": "Lightweight web browser for Windows 10 and 11, written in Rust. Under 1 MB, with 12 themes, encrypted DNS, ad blocking, and self-closing private tabs.",
+    "originalProgram": "Google Chrome",
+    "originalAliases": ["chrome", "google chrome", "edge", "microsoft edge", "browser", "web browser"],
+    "originalLanguage": "C++ / Chromium",
+    "rustNote": "Native Rust browser shell (<1 MB) using Microsoft WebView2 (Chromium) to render web pages; freeware/closed-source (releases and docs hosted on GitHub).",
+    "category": "System & Desktop",
+    "tags": ["windows", "browser", "lightweight", "privacy", "adblock"],
+    "license": "Proprietary",
+    "platforms": ["Windows"],
+    "icon": "https://github.com/madriztra/Madify/raw/main/images/icon.png",
+    "fallbackIcon": "public",
+    "highlights": [
+      "Native Rust UI under 1 MB using Microsoft WebView2 (Chromium) on demand for page rendering",
+      "12 color themes, 6 built-in wallpapers, Fire meter live RAM control, and automatic tab sleeping",
+      "Encrypted DNS (DoH), third-party ad/tracker blocking, downloads manager, and self-closing Ember private tabs"
+    ]
   }
 ]
