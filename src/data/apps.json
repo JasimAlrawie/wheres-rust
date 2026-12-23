@@ -709,5 +709,68 @@
       "12 color themes, 6 built-in wallpapers, Fire meter live RAM control, and automatic tab sleeping",
       "Encrypted DNS (DoH), third-party ad/tracker blocking, downloads manager, and self-closing Ember private tabs"
     ]
+  },
+  {
+    "id": "win-lite",
+    "name": "Win-Lite",
+    "repoUrl": "https://github.com/Watchdogitsme/Win-lite",
+    "description": "Lightweight native Rust replacements for Windows 11 Start Menu, Search, File Explorer, and Taskbar.",
+    "originalProgram": "Windows Shell (explorer.exe)",
+    "originalAliases": ["windows shell", "explorer.exe", "windows explorer", "start menu", "taskbar", "windows search", "file explorer"],
+    "originalLanguage": "C / C++",
+    "rustNote": "Native Rust replacements for core Windows 10 (1809+) and 11 shell surfaces built with Win32, Direct2D/DirectWrite, and DWM backdrops (x64, x86, and ARM64).",
+    "category": "System & Desktop",
+    "tags": ["windows", "shell", "start-menu", "taskbar", "file-explorer", "launcher"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "fallbackIcon": "desktop_windows",
+    "highlights": [
+      "Includes QuickSearch & Start Menu (Alt+Space / Win), tabbed dual-pane Rust Explorer with WSL browsing, and minimal Rust Taskbar",
+      "Built with native Win32, Direct2D/DirectWrite, and DWM backdrops across x64, x86, and ARM64",
+      "100% per-user (no admin required), non-destructive, and cleanly reversible with a synced theme studio"
+    ]
+  },
+  {
+    "id": "rustyrar",
+    "name": "RustyRAR",
+    "repoUrl": "https://github.com/Sujalx77/Rustyrar",
+    "homepageUrl": "https://sujalx77.github.io/Rustyrar/",
+    "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2 with zero ads, AES-256 encryption, Quick Look previews, and a companion CLI.",
+    "originalProgram": "WinRAR",
+    "originalAliases": ["winrar", "7-zip", "7zip", "rar", "winzip", "archive manager", "zip"],
+    "originalLanguage": "C++",
+    "rustNote": "Memory-safe Rust archive engine (rustyrar-core) with a Tauri v2 + React desktop GUI and standalone CLI, replacing WinRAR with no ads or popups.",
+    "category": "System & Desktop",
+    "tags": ["windows", "archiver", "rar", "7zip", "tauri", "cli"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "icon": "https://github.com/Sujalx77/Rustyrar/raw/main/.github/assets/logo.png",
+    "fallbackIcon": "folder_zip",
+    "highlights": [
+      "Supports ZIP, 7Z, RAR (extract), TAR, GZ, and ZST with multi-threaded compression and AES-256 encryption",
+      "Quick Look previews, bidirectional drag-and-drop, Zip-Slip path sanitization, and standalone progress box",
+      "Includes zero-dependency rustyrar.exe CLI, reversible HKCU Explorer context menus, and zero ads or telemetry"
+    ]
+  },
+  {
+    "id": "rattlecraft",
+    "name": "RattleCraft",
+    "repoUrl": "https://github.com/codejunkie99/rattlecraft",
+    "description": "Layered photo editor written in Rust with a Rune GPU UI, web build, CLI, MCP server, and AnTT formal proofs for 244 engine formulas.",
+    "originalProgram": "Adobe Photoshop",
+    "originalAliases": ["photoshop", "adobe photoshop", "psd", "psb", "gimp", "affinity photo"],
+    "originalLanguage": "C++",
+    "rustNote": "Rust layered photo editor (inspired by PhotoCraft) using a pure Rattle core, Rune GPU desktop UI, web build, CLI, MCP server, and AnTT formal proofs.",
+    "category": "Photo & Design",
+    "tags": ["photo-editor", "psd", "rune", "mcp", "cli", "formal-verification"],
+    "license": "Apache-2.0",
+    "platforms": ["Linux", "macOS", "Windows", "Web"],
+    "installCommand": "cargo build --release --locked --manifest-path rust-engine/Cargo.toml",
+    "fallbackIcon": "palette",
+    "highlights": [
+      "Layers, masks, smart objects, adjustment layers, layer styles, and 54 tools across RGB/CMYK/Lab/Gray (8/16/32-bit)",
+      "Supports PSD/PSB (preserving unchanged bytes), PNG, JPEG, TIFF, WebP, SVG, PDF, Camera Raw, Liquify, timeline, and 3D layers",
+      "1,007 JSON-driven commands via CLI and MCP server, plus AnTT formal proofs covering 244 core formulas"
+    ]
   }
 ]
