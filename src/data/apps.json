@@ -729,5 +729,27 @@
       "Built with native Win32, Direct2D/DirectWrite, and DWM backdrops across x64, x86, and ARM64",
       "100% per-user (no admin required), non-destructive, and cleanly reversible with a synced theme studio"
     ]
+  },
+  {
+    "id": "rustyrar",
+    "name": "RustyRAR",
+    "repoUrl": "https://github.com/Sujalx77/Rustyrar",
+    "homepageUrl": "https://sujalx77.github.io/Rustyrar/",
+    "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2 with zero ads, AES-256 encryption, Quick Look previews, and a companion CLI.",
+    "originalProgram": "WinRAR",
+    "originalAliases": ["winrar", "7-zip", "7zip", "rar", "winzip", "archive manager", "zip"],
+    "originalLanguage": "C++",
+    "rustNote": "Memory-safe Rust archive engine (rustyrar-core) with a Tauri v2 + React desktop GUI and standalone CLI, replacing WinRAR with no ads or popups.",
+    "category": "System & Desktop",
+    "tags": ["windows", "archiver", "rar", "7zip", "tauri", "cli"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "icon": "https://github.com/Sujalx77/Rustyrar/raw/main/.github/assets/logo.png",
+    "fallbackIcon": "folder_zip",
+    "highlights": [
+      "Supports ZIP, 7Z, RAR (extract), TAR, GZ, and ZST with multi-threaded compression and AES-256 encryption",
+      "Quick Look previews, bidirectional drag-and-drop, Zip-Slip path sanitization, and standalone progress box",
+      "Includes zero-dependency rustyrar.exe CLI, reversible HKCU Explorer context menus, and zero ads or telemetry"
+    ]
   }
 ]
