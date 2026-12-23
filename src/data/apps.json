@@ -709,5 +709,25 @@
       "12 color themes, 6 built-in wallpapers, Fire meter live RAM control, and automatic tab sleeping",
       "Encrypted DNS (DoH), third-party ad/tracker blocking, downloads manager, and self-closing Ember private tabs"
     ]
+  },
+  {
+    "id": "win-lite",
+    "name": "Win-Lite",
+    "repoUrl": "https://github.com/Watchdogitsme/Win-lite",
+    "description": "Lightweight native Rust replacements for Windows 11 Start Menu, Search, File Explorer, and Taskbar.",
+    "originalProgram": "Windows Shell (explorer.exe)",
+    "originalAliases": ["windows shell", "explorer.exe", "windows explorer", "start menu", "taskbar", "windows search", "file explorer"],
+    "originalLanguage": "C / C++",
+    "rustNote": "Native Rust replacements for core Windows 10 (1809+) and 11 shell surfaces built with Win32, Direct2D/DirectWrite, and DWM backdrops (x64, x86, and ARM64).",
+    "category": "System & Desktop",
+    "tags": ["windows", "shell", "start-menu", "taskbar", "file-explorer", "launcher"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "fallbackIcon": "desktop_windows",
+    "highlights": [
+      "Includes QuickSearch & Start Menu (Alt+Space / Win), tabbed dual-pane Rust Explorer with WSL browsing, and minimal Rust Taskbar",
+      "Built with native Win32, Direct2D/DirectWrite, and DWM backdrops across x64, x86, and ARM64",
+      "100% per-user (no admin required), non-destructive, and cleanly reversible with a synced theme studio"
+    ]
   }
 ]
