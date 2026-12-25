@@ -772,5 +772,47 @@
       "Supports PSD/PSB (preserving unchanged bytes), PNG, JPEG, TIFF, WebP, SVG, PDF, Camera Raw, Liquify, timeline, and 3D layers",
       "1,007 JSON-driven commands via CLI and MCP server, plus AnTT formal proofs covering 244 core formulas"
     ]
+  },
+  {
+    "id": "capcraft-android",
+    "name": "CapCraft",
+    "repoUrl": "https://github.com/bearcraft-studios/capcraft-android",
+    "description": "Open-source, offline mobile video editor for Android powered by a Rust editing engine with a Kotlin / Jetpack Compose UI, offering multi-track timelines, 80+ filters, auto captions, and 4K export.",
+    "originalProgram": "CapCut",
+    "originalAliases": ["capcut", "inshot", "kinemaster", "video editor", "mobile video editor"],
+    "originalLanguage": "Proprietary (C++ / Cross-platform)",
+    "rustNote": "Rust editing engine paired with a Kotlin and Jetpack Compose UI for Android 10–16, running offline with no accounts.",
+    "category": "Video & Media",
+    "tags": ["video-editor", "android", "kotlin", "offline"],
+    "license": "AGPL-3.0",
+    "platforms": ["Android"],
+    "icon": "https://github.com/bearcraft-studios/capcraft-android/raw/main/docs/images/capcraft-512.png",
+    "fallbackIcon": "movie_edit",
+    "highlights": [
+      "Multi-track timeline for video clips, photos, text, stickers, effects, transitions, and sound",
+      "80+ live-preview filters, on-device auto captions, local ML background removal, and text/sticker animations",
+      "Exports 480p–4K video (24–60 fps), GIFs, and photos completely offline with no account or cloud login"
+    ]
+  },
+  {
+    "id": "muelle",
+    "name": "Muelle",
+    "repoUrl": "https://github.com/crafter-station/Muelle",
+    "homepageUrl": "https://muelle.crafter.run/",
+    "description": "Lightweight, macOS-style dock for Windows 11 written in Rust, featuring glass visuals, smooth icon magnification, and the Genie minimize effect.",
+    "originalProgram": "macOS Dock",
+    "originalAliases": ["macos dock", "rocketdock", "objectdock", "winstep nexus", "windows dock", "mydockfinder"],
+    "originalLanguage": "Objective-C / Swift",
+    "rustNote": "Native Rust dock engine paired with a Tauri settings app for lightweight macOS-style visuals and animations on Windows 11.",
+    "category": "System & Desktop",
+    "tags": ["windows", "dock", "macos-style", "tauri", "lightweight"],
+    "license": "MIT",
+    "platforms": ["Windows"],
+    "fallbackIcon": "dock_to_bottom",
+    "highlights": [
+      "Glassmorphic macOS-style dock with smooth icon magnification on hover",
+      "Supports the classic Genie minimize animation on Windows 11",
+      "Lightweight native Rust core with a Tauri-based settings interface"
+    ]
   }
 ]
